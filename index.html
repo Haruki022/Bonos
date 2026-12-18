@@ -3,36 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4a5d23" />
+  <meta name="apple-mobile-web-app-title" content="Sandra García" />
   <title>Generador de Bonos — Sandra García estética &amp; bienestar</title>
+
+  <!-- Favicon y Apple Touch Icon en SVG embebido (Flor de Loto dorada) para GitHub Pages -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f6f0e6'/%3E%3Cpath d='M32 10C26 22 26 35 32 45C38 35 38 22 32 10Z' fill='none' stroke='%234a5d23' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M32 45C22 40 15 31 13 20C22 22 28 30 32 45Z' fill='none' stroke='%23b88a2e' stroke-width='2.8' stroke-linejoin='round'/%3E%3Cpath d='M32 45C42 40 49 31 51 20C42 22 36 30 32 45Z' fill='none' stroke='%23b88a2e' stroke-width='2.8' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='51' r='2.5' fill='%23b88a2e'/%3E%3C/svg%3E"
+  />
+  <link
+    rel="apple-touch-icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f6f0e6'/%3E%3Cpath d='M32 10C26 22 26 35 32 45C38 35 38 22 32 10Z' fill='none' stroke='%234a5d23' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M32 45C22 40 15 31 13 20C22 22 28 30 32 45Z' fill='none' stroke='%23b88a2e' stroke-width='2.8' stroke-linejoin='round'/%3E%3Cpath d='M32 45C42 40 49 31 51 20C42 22 36 30 32 45Z' fill='none' stroke='%23b88a2e' stroke-width='2.8' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='51' r='2.5' fill='%23b88a2e'/%3E%3C/svg%3E"
+  />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Tipografías elegantes para el bono y la interfaz -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:wght@600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:wght@600;700&display=swap"
     rel="stylesheet"
   />
 
-  <!-- html2canvas para exportar el bono como JPG de alta calidad -->
+  <!-- html2canvas para exportar el bono a JPG en alta resolución -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
   <style>
-    /* Variables CSS dinámicas del bono (actualizadas por la paleta seleccionada) */
-    #voucher-card {
-      --bg: #f5efe4;
-      --surface: rgba(255, 252, 245, 0.78);
-      --primary: #4a5d23;
-      --accent: #6b8036;
-      --gold: #b88a2e;
-      --gold-light: #e5c678;
-      --text: #1f2412;
-      --muted: #474c34;
-      --blob-1: rgba(210, 194, 165, 0.42);
-      --blob-2: rgba(154, 173, 114, 0.28);
-      --overlay: rgba(245, 239, 228, 0.56);
+    :root {
+      color-scheme: light;
     }
 
     body {
@@ -42,135 +44,286 @@
       min-height: 100vh;
     }
 
-    /* Contenedor escalable del bono (proporción 9:16 -> 540x960px, exportado en alta resolución) */
-    .voucher-scale-wrapper {
-      width: 100%;
-      max-width: 540px;
-      margin: 0 auto;
+    /* Separación clara entre cada campo del formulario */
+    .field-group {
+      margin-bottom: 16px;
     }
 
-    #voucher-card {
+    .field-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #4a5d23;
+      margin-bottom: 6px;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid #d9cebc;
+      background-color: #fcfaf7;
+      color: #1f2412;
+      font-size: 0.9rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-color: #b88a2e;
+      box-shadow: 0 0 0 3px rgba(184, 138, 46, 0.2);
+    }
+
+    /* Contenedor escalable del bono (450x760px) */
+    .voucher-stage {
+      width: 100%;
+      max-width: 450px;
+      margin: 0 auto;
       position: relative;
-      width: 540px;
-      height: 960px;
+    }
+
+    /* Variables CSS por defecto (Paleta: Zen Dorado) */
+    #voucherCard {
+      --bg: #f6f0e6;
+      --surface: rgba(255, 252, 246, 0.88);
+      --primary: #4a5d23;
+      --accent: #6b8036;
+      --gold: #b88a2e;
+      --text: #1f2412;
+      --muted: #52573f;
+      --blob-1: rgba(214, 195, 163, 0.42);
+      --blob-2: rgba(145, 166, 102, 0.26);
+
+      position: relative;
+      width: 450px;
+      height: 760px;
       background-color: var(--bg);
       color: var(--text);
       overflow: hidden;
-      box-shadow: 0 24px 60px -15px rgba(47, 58, 21, 0.28), 0 4px 16px rgba(0, 0, 0, 0.08);
-      transform-origin: top center;
-      user-select: none;
-      transition: background 0.3s ease, box-shadow 0.3s ease;
+      border-radius: 14px;
+      box-shadow: 0 22px 52px -16px rgba(31, 36, 18, 0.3), 0 4px 14px rgba(0, 0, 0, 0.08);
+      transform-origin: top left;
     }
 
-    /* Botones de selección de diseño y paleta */
-    .selector-pill {
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
-    }
-    .selector-pill:hover {
-      transform: translateY(-1px);
-    }
-    .selector-pill.active {
-      border-color: #4a5d23;
-      background-color: #f3ede0;
-      box-shadow: 0 0 0 2px rgba(74, 93, 35, 0.22);
+    /* 6 Paletas de Colores */
+    #voucherCard.palette-zen-dorado {
+      --bg: #f6f0e6;
+      --surface: rgba(255, 252, 246, 0.88);
+      --primary: #4a5d23;
+      --accent: #6b8036;
+      --gold: #b88a2e;
+      --text: #1f2412;
+      --muted: #52573f;
+      --blob-1: rgba(214, 195, 163, 0.42);
+      --blob-2: rgba(145, 166, 102, 0.26);
     }
 
-    /* Capa de imagen de fondo personalizada (opcional) */
-    #custom-bg-layer {
+    #voucherCard.palette-lavanda-calma {
+      --bg: #f5f1fa;
+      --surface: rgba(255, 255, 255, 0.88);
+      --primary: #6b5285;
+      --accent: #9579b3;
+      --gold: #c29584;
+      --text: #2a1e36;
+      --muted: #5b4770;
+      --blob-1: rgba(204, 184, 224, 0.48);
+      --blob-2: rgba(224, 190, 178, 0.36);
+    }
+
+    #voucherCard.palette-eucalipto-fresco {
+      --bg: #f0f6f3;
+      --surface: rgba(255, 255, 255, 0.88);
+      --primary: #3b6e5c;
+      --accent: #629684;
+      --gold: #b89c52;
+      --text: #182b24;
+      --muted: #3e5e52;
+      --blob-1: rgba(176, 207, 194, 0.48);
+      --blob-2: rgba(216, 222, 180, 0.42);
+    }
+
+    #voucherCard.palette-rosa-cuarzo {
+      --bg: #fcf2f1;
+      --surface: rgba(255, 255, 255, 0.88);
+      --primary: #9c5c62;
+      --accent: #bf7e84;
+      --gold: #c2886f;
+      --text: #361f22;
+      --muted: #6e454a;
+      --blob-1: rgba(235, 196, 193, 0.52);
+      --blob-2: rgba(229, 188, 168, 0.38);
+    }
+
+    #voucherCard.palette-arena-terracota {
+      --bg: #faf2e8;
+      --surface: rgba(255, 251, 246, 0.88);
+      --primary: #a35c3e;
+      --accent: #c47c5e;
+      --gold: #9e7135;
+      --text: #301f16;
+      --muted: #614232;
+      --blob-1: rgba(224, 182, 148, 0.46);
+      --blob-2: rgba(214, 174, 118, 0.34);
+    }
+
+    #voucherCard.palette-noche-oro {
+      --bg: #121722;
+      --surface: rgba(24, 31, 46, 0.88);
+      --primary: #d4af37;
+      --accent: #e6c96c;
+      --gold: #d4af37;
+      --text: #f7f3e8;
+      --muted: #d1c9b4;
+      --blob-1: rgba(212, 175, 55, 0.16);
+      --blob-2: rgba(88, 108, 145, 0.28);
+    }
+
+    /* Fondo personalizado opcional */
+    #customBgLayer {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0;
-      pointer-events: none;
       z-index: 0;
-      transition: opacity 0.25s ease;
+      display: none;
     }
 
-    #custom-bg-layer.active {
-      opacity: 1;
+    #customBgLayer.is-visible {
+      display: block;
     }
 
-    /* Velo de legibilidad cuando el usuario sube un fondo personalizado */
-    #custom-bg-overlay {
+    #customBgVeil {
       position: absolute;
       inset: 0;
-      background: var(--overlay);
+      background-color: var(--bg);
+      opacity: 0.72;
+      z-index: 0;
+      display: none;
+    }
+
+    #customBgVeil.is-visible {
+      display: block;
+    }
+
+    /* Capa SVG decorativa */
+    #voucherDecoration {
+      position: absolute;
+      inset: 0;
       pointer-events: none;
-      z-index: 1;
-      opacity: 0;
-      transition: opacity 0.25s ease;
+      z-index: 0;
     }
 
-    #custom-bg-overlay.active {
-      opacity: 1;
-    }
-
-    /* Tipografías del bono */
-    .font-script-main {
-      font-family: 'Alex Brush', 'Great Vibes', cursive;
-    }
-
-    .font-script-alt {
-      font-family: 'Great Vibes', 'Alex Brush', cursive;
-    }
-
-    .font-ritual {
-      font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
-    }
-
-    .font-editorial {
-      font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
-    }
-
-    .font-clean {
-      font-family: 'Montserrat', sans-serif;
-    }
-
-    /* Animación sutil de la llama de la vela */
-    @keyframes flameFlicker {
-      0%, 100% { transform: scaleY(1) scaleX(1) translateY(0); opacity: 0.96; }
-      50% { transform: scaleY(1.06) scaleX(0.94) translateY(-1px); opacity: 1; }
-    }
-
-    .candle-flame {
-      transform-origin: center bottom;
-      animation: flameFlicker 2.8s ease-in-out infinite;
-    }
-
-    /* Contenedor interno de cada diseño */
-    #voucher-layout-root {
+    /* Contenido principal del bono */
+    .voucher-content {
       position: relative;
-      z-index: 3;
-      width: 100%;
+      z-index: 2;
       height: 100%;
+      padding: 30px 32px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
     }
 
-    /* Mensaje flotante */
+    /* Cápsula del ritual y líneas doradas dinámicas */
+    .ritual-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      gap: 14px;
+    }
+
+    .ritual-line-left {
+      flex: 1;
+      min-width: 18px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold));
+      transition: all 0.2s ease;
+    }
+
+    .ritual-line-right {
+      flex: 1;
+      min-width: 18px;
+      height: 1px;
+      background: linear-gradient(to left, transparent, var(--gold));
+      transition: all 0.2s ease;
+    }
+
+    .ritual-capsule {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 140px;
+      max-width: 82%;
+      padding: 10px 26px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background-color: var(--surface);
+      text-align: center;
+      box-sizing: border-box;
+      transition: all 0.2s ease;
+    }
+
+    .ritual-text {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 1.25;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text);
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      white-space: normal;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-serif-title {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Botones de selección de diseño y color */
+    .option-pill {
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .option-pill:hover {
+      transform: translateY(-1px);
+    }
+
+    .option-pill.is-active {
+      border-color: #4a5d23;
+      background-color: #f3ede0;
+      box-shadow: 0 0 0 2px rgba(74, 93, 35, 0.22);
+    }
+
+    /* Notificación flotante */
     #toast {
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
   </style>
 </head>
 <body class="antialiased">
-  <!-- Barra superior -->
-  <header class="bg-white/85 backdrop-blur-md border-b border-[#dfd6c7] sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+  <!-- Encabezado -->
+  <header class="bg-white/90 backdrop-blur-md border-b border-[#dfd6c7] sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-full bg-[#f5efe4] border border-[#dfd3be] flex items-center justify-center shrink-0">
-          <svg width="22" height="22" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M32 6C26 16 26 28 32 36C38 28 38 16 32 6Z" stroke="#4a5d23" stroke-width="3.2" stroke-linejoin="round"/>
-            <path d="M32 36C23 32 16 24 14 14C22 15 28 22 32 36Z" stroke="#6b8036" stroke-width="3" stroke-linejoin="round"/>
-            <path d="M32 36C41 32 48 24 50 14C42 15 36 22 32 36Z" stroke="#6b8036" stroke-width="3" stroke-linejoin="round"/>
-            <path d="M32 36C21 37 11 33 6 24C14 23 24 27 32 36Z" stroke="#4a5d23" stroke-width="2.6" stroke-linejoin="round"/>
-            <path d="M32 36C43 37 53 33 58 24C50 23 40 27 32 36Z" stroke="#4a5d23" stroke-width="2.6" stroke-linejoin="round"/>
+        <div class="w-9 h-9 rounded-full bg-[#f6f0e6] border border-[#dfd3be] flex items-center justify-center shrink-0">
+          <svg width="22" height="22" viewBox="0 0 64 44" fill="none" aria-hidden="true">
+            <path d="M32 6C26 16 26 28 32 36C38 28 38 16 32 6Z" stroke="#4a5d23" stroke-width="3.2" stroke-linejoin="round" />
+            <path d="M32 36C23 32 16 24 14 14C22 15 28 22 32 36Z" stroke="#6b8036" stroke-width="3" stroke-linejoin="round" />
+            <path d="M32 36C41 32 48 24 50 14C42 15 36 22 32 36Z" stroke="#6b8036" stroke-width="3" stroke-linejoin="round" />
           </svg>
         </div>
         <div>
-          <h1 class="text-base sm:text-lg font-semibold text-[#2f3a15] leading-tight">
-            Generador de Bonos de Regalo
-          </h1>
+          <h1 class="text-base sm:text-lg font-semibold text-[#2f3a15] leading-tight">Generador de Bonos de Regalo</h1>
           <p class="text-xs text-[#6e6a5e]">Sandra García · estética &amp; bienestar</p>
         </div>
       </div>
@@ -180,189 +333,291 @@
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-      <!-- COLUMNA IZQUIERDA: Panel de controles (Diseño + Color + Datos del Bono) -->
+      <!-- COLUMNA IZQUIERDA: Formulario -->
       <section class="lg:col-span-6 xl:col-span-5 bg-white rounded-3xl shadow-sm border border-[#e3dacb] p-5 sm:p-6">
-        <div class="mb-4">
+        <div class="mb-5">
           <h2 class="text-lg font-semibold text-[#2f3a15]">Personaliza tu bono</h2>
-          <p class="text-xs text-[#6e6a5e] mt-0.5">Combina cualquier plantilla de diseño con tu paleta de colores favorita.</p>
+          <p class="text-xs text-[#6e6a5e] mt-0.5">Elige una plantilla de diseño, una paleta de colores y completa los datos.</p>
         </div>
 
-        <form id="voucher-form" class="space-y-4" onsubmit="return false;">
-
-          <!-- 1. Control independiente: Plantillas de Diseño (6 opciones) -->
-          <div class="pb-3 border-b border-[#efe7da]">
-            <label class="block text-xs font-semibold uppercase tracking-wider text-[#4a5d23] mb-2">
-              1. Plantilla de Diseño (6)
-            </label>
-            <div id="design-selector" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
-          </div>
-
-          <!-- 2. Control independiente: Paletas de Colores (6 opciones) -->
-          <div class="pb-3 border-b border-[#efe7da]">
-            <label class="block text-xs font-semibold uppercase tracking-wider text-[#4a5d23] mb-2">
-              2. Paleta de Colores (6)
-            </label>
-            <div id="palette-selector" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
-          </div>
-
-          <!-- 3. Datos del Bono -->
-          <div class="space-y-3.5 pt-1">
-            <div>
-              <label for="input-recipient" class="block text-xs font-semibold uppercase tracking-wider text-[#4a5d23] mb-1.5">
-                Nombre de la persona
-              </label>
-              <input
-                id="input-recipient"
-                type="text"
-                value="María Camila"
-                placeholder="Ej: María Camila"
-                class="w-full px-4 py-2.5 rounded-xl border border-[#d9cebc] bg-[#fcfaf7] text-[#1f2412] text-sm focus:outline-none focus:ring-2 focus:ring-[#b88a2e]/40 focus:border-[#b88a2e] transition"
-              />
+        <form id="voucherForm" onsubmit="return false;">
+          <!-- 1. Plantillas de Diseño -->
+          <div class="field-group pb-4 border-b border-[#efe7da]">
+            <span class="field-label">1. Plantilla de Diseño (6)</span>
+            <div id="designSelector" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <button type="button" data-design="clasico-zen" class="option-pill is-active rounded-xl border border-[#dfd6c7] bg-[#fcfaf7] px-2.5 py-2 text-left text-xs font-semibold text-[#2f3a15] cursor-pointer">Clásico Zen</button>
+              <button type="button" data-design="sombra-botanica" class="option-pill rounded-xl border border-[#dfd6c7] bg-[#fcfaf7] px-2.5 py-2 text-left text-xs font-semibold text-[#2f3a15] cursor-pointer">Sombra Botánica</button>
+              <button type="button" data-design="lineas-rubor" class="option-pill rounded-xl border border-[#dfd6c7] bg-[#fcfaf7] px-2.5 py-2 text-left text-xs font-semibold text-[#2f3a15] cursor-pointer">Líneas &amp; Rubor</button>
+              <button type="button" data-design="hojas-acuarela" class="option-pill rounded-xl border border-[#dfd6c7] bg-[#fcfaf7] px-2.5 py-2 text-left text-xs font-semibold text-[#2f3a15] cursor-pointer">Hojas Acuarela</button>
+              <button type="button" data-design="line-art-dorado" class="option-pill rounded-xl border border-[#dfd6c7] bg-[#fcfaf7] px-2.5 py-2 text-left text-xs font-semibold text-[#2f3a15] cursor-pointer">Line Art Dorado</button>
+              <button type="button" data-design="moderno-organico" class="option-pill rounded-xl border border-[#dfd6c7] bg-[#fcfaf7] px-2.5 py-2 text-left text-xs font-semibold text-[#2f3a15] cursor-pointer">Moderno Orgánico</button>
             </div>
+          </div>
 
-            <!-- Ritual o servicio (lista desplegable sin precios ni duraciones) -->
-            <div>
-              <label for="input-ritual-select" class="block text-xs font-semibold uppercase tracking-wider text-[#4a5d23] mb-1.5">
-                Ritual o servicio
-              </label>
-              <select
-                id="input-ritual-select"
-                class="w-full px-4 py-2.5 rounded-xl border border-[#d9cebc] bg-[#fcfaf7] text-[#1f2412] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#b88a2e]/40 focus:border-[#b88a2e] transition cursor-pointer"
-              >
-                <optgroup label="Bienestar Facial">
-                  <option value="Detox facial">Detox facial</option>
-                  <option value="Ritual Spa Facial">Ritual Spa Facial</option>
-                  <option value="Nutrición Facial">Nutrición Facial</option>
-                  <option value="Ritual Primavera">Ritual Primavera</option>
-                </optgroup>
-                <optgroup label="Rituales de relajación individual">
-                  <option value="Ritual Oasis de Calma">Ritual Oasis de Calma</option>
-                  <option value="Ritual Ejecutivo">Ritual Ejecutivo</option>
-                  <option value="Ritual Zeus">Ritual Zeus</option>
-                  <option value="Ritual Activación y Descanso">Ritual Activación y Descanso</option>
-                  <option value="Ritual Trilogía">Ritual Trilogía</option>
-                  <option value="Ritual Cleopatra" selected>Ritual Cleopatra</option>
-                </optgroup>
-                <optgroup label="Rituales en pareja">
-                  <option value="Ritual Senses">Ritual Senses</option>
-                  <option value="Ritual Basalto">Ritual Basalto</option>
-                  <option value="Ritual Detox Relax">Ritual Detox Relax</option>
-                  <option value="Ritual Armonía y Conexión">Ritual Armonía y Conexión</option>
-                </optgroup>
-                <optgroup label="Edad dorada">
-                  <option value="Ritual Edad Dorada">Ritual Edad Dorada</option>
-                </optgroup>
-                <optgroup label="Rituales para mamá">
-                  <option value="Fluir de Mamá">Fluir de Mamá</option>
-                  <option value="Relax Mom">Relax Mom</option>
-                  <option value="Ritual Aurora">Ritual Aurora</option>
-                </optgroup>
-                <optgroup label="Otros servicios">
-                  <option value="Tratamiento Postparto">Tratamiento Postparto</option>
-                  <option value="Spa kids">Spa kids</option>
-                  <option value="Servicios corporativos">Servicios corporativos</option>
-                </optgroup>
-                <optgroup label="Personalizado">
-                  <option value="__custom__">Otro (personalizado)</option>
-                </optgroup>
+          <!-- 2. Paletas de Colores -->
+          <div class="field-group pb-4 border-b border-[#efe7da]">
+            <span class="field-label">2. Paleta de Colores (6)</span>
+            <div id="paletteSelector" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <button type="button" data-palette="zen-dorado" class="option-pill is-active rounded-xl border border-[#dfd6c7] bg-[#fcfaf7] px-2.5 py-2 text-left cursor-pointer">
+                <span class="flex items-center gap-1 mb-1">
+                  <span class="w-3 h-3 rounded-full border border-black/15" style="background:#f6f0e6"></span>
+                  <span class="w-3 h-3 rounded-full border border-black/15" style="background:#4a5d23"></span>
+                  <span class="w-3 h-3 rounded-full border border-black/15" style="background:#b88a2e"></span>
+                </span>
+                <span class="block text-[11px] font-semibold text-[#2f3a15]">Zen Dorado</span>
+              </button>
+              <button type="button" data-palette="lavanda-calma" class="option-pill rounded-xl border border-[#dfd6c7] bg-[#fcfaf7] px-2.5 py-2 text-left cursor-pointer">
+                <span class="flex items-center gap-1 mb-1">
+                  <span class="w-3 h-3 rounded-full border border-black/15" style="background:#f5f1fa"></span>
+                  <span class="w-3 h-3 rounded-full border border-black/15" style="background:#6b5285"></span>
+                  <span class="w-3 h-3 rounded-full border border-black/15" style="background:#c29584"></span>
+                </span>
+                <span class="block text-[11px] font-semibold text-[#2f3a15]">Lavanda &amp; Calma</span>
+              </button>
+              <button type="button" data-palette="eucalipto-fresco" class="option-pill rounded-xl border border-[#dfd6c7] bg-[#fcfaf7] px-2.5 py-2 text-left cursor-pointer">
+                <span class="flex items-center gap-1 mb-1">
+                  <span class="w-3 h-3 rounded-full border border-black/15" style="background:#f0f6f3"></span>
+                  <span class="w-3 h-3 rounded-full border border-black/15" style="background:#3b6e5c"></span>
+                  <span class="w-3 h-3 rounded-full border border-black/15" style="background:#b89c52"></span>
+                </span>
+                <span class="block text-[11px] font-semibold text-[#2f3a15]">Eucalipto Fresco</span>
+              </button>
+              <button type="button" data-palette="rosa-cuarzo" class="option-pill rounded-xl border border-[#dfd6c7] bg-[#fcfaf7] px-2.5 py-2 text-left cursor-pointer">
+                <span class="flex items-center gap-1 mb-1">
+                  <span class="w-3 h-3 rounded-full border border-black/15" style="background:#fcf2f1"></span>
+                  <span class="w-3 h-3 rounded-full border border-black/15" style="background:#9c5c62"></span>
+                  <span class="w-3 h-3 rounded-full border border-black/15" style="background:#c2886f"></span>
+                </span>
+                <span class="block text-[11px] font-semibold text-[#2f3a15]">Rosa Cuarzo</span>
+              </button>
+              <button type="button" data-palette="arena-terracota" class="option-pill rounded-xl border border-[#dfd6c7] bg-[#fcfaf7] px-2.5 py-2 text-left cursor-pointer">
+                <span class="flex items-center gap-1 mb-1">
+                  <span class="w-3 h-3 rounded-full border border-black/15" style="background:#faf2e8"></span>
+                  <span class="w-3 h-3 rounded-full border border-black/15" style="background:#a35c3e"></span>
+                  <span class="w-3 h-3 rounded-full border border-black/15" style="background:#9e7135"></span>
+                </span>
+                <span class="block text-[11px] font-semibold text-[#2f3a15]">Arena &amp; Terracota</span>
+              </button>
+              <button type="button" data-palette="noche-oro" class="option-pill rounded-xl border border-[#dfd6c7] bg-[#fcfaf7] px-2.5 py-2 text-left cursor-pointer">
+                <span class="flex items-center gap-1 mb-1">
+                  <span class="w-3 h-3 rounded-full border border-black/15" style="background:#121722"></span>
+                  <span class="w-3 h-3 rounded-full border border-black/15" style="background:#d4af37"></span>
+                  <span class="w-3 h-3 rounded-full border border-black/15" style="background:#f7f3e8"></span>
+                </span>
+                <span class="block text-[11px] font-semibold text-[#2f3a15]">Noche &amp; Oro</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 3. Nombre de quien recibe -->
+          <div class="field-group">
+            <label for="inputName" class="field-label">NOMBRE DE QUIEN RECIBE</label>
+            <input
+              id="inputName"
+              type="text"
+              value=""
+              placeholder="Ej. María Camila"
+              class="field-input"
+            />
+          </div>
+
+          <!-- 4. Ritual o servicio -->
+          <div class="field-group">
+            <label for="selectRitual" class="field-label">RITUAL O SERVICIO</label>
+            <select id="selectRitual" class="field-input cursor-pointer">
+              <optgroup label="Bienestar Facial">
+                <option value="Detox facial">Detox facial</option>
+                <option value="Ritual Spa Facial">Ritual Spa Facial</option>
+                <option value="Nutrición Facial">Nutrición Facial</option>
+                <option value="Ritual Primavera">Ritual Primavera</option>
+              </optgroup>
+              <optgroup label="Rituales de relajación individual">
+                <option value="Ritual Oasis de Calma">Ritual Oasis de Calma</option>
+                <option value="Ritual Ejecutivo">Ritual Ejecutivo</option>
+                <option value="Ritual Zeus">Ritual Zeus</option>
+                <option value="Ritual Activación y Descanso">Ritual Activación y Descanso</option>
+                <option value="Ritual Trilogía">Ritual Trilogía</option>
+                <option value="Ritual Cleopatra">Ritual Cleopatra</option>
+              </optgroup>
+              <optgroup label="Rituales en pareja">
+                <option value="Ritual Senses">Ritual Senses</option>
+                <option value="Ritual Basalto">Ritual Basalto</option>
+                <option value="Ritual Detox Relax">Ritual Detox Relax</option>
+                <option value="Ritual Armonía y Conexión">Ritual Armonía y Conexión</option>
+              </optgroup>
+              <optgroup label="Edad dorada">
+                <option value="Ritual Edad Dorada">Ritual Edad Dorada</option>
+              </optgroup>
+              <optgroup label="Rituales para mamá">
+                <option value="Fluir de Mamá">Fluir de Mamá</option>
+                <option value="Relax Mom">Relax Mom</option>
+                <option value="Ritual Aurora">Ritual Aurora</option>
+              </optgroup>
+              <optgroup label="Otros servicios">
+                <option value="Tratamiento Postparto">Tratamiento Postparto</option>
+                <option value="Spa Kids">Spa Kids</option>
+                <option value="Servicios Corporativos">Servicios Corporativos</option>
+              </optgroup>
+              <optgroup label="Personalizado">
+                <option value="otro" selected>Otro (personalizado)</option>
+              </optgroup>
+            </select>
+
+            <input
+              id="inputCustomRitual"
+              type="text"
+              value=""
+              placeholder="Escribe el nombre del ritual o servicio"
+              class="field-input mt-2"
+            />
+          </div>
+
+          <!-- 5. Día / Fecha -->
+          <div class="field-group">
+            <label for="inputDate" class="field-label">DÍA / FECHA</label>
+            <input
+              id="inputDate"
+              type="date"
+              value=""
+              class="field-input cursor-pointer"
+            />
+          </div>
+
+          <!-- 6. Hora (selector 12 horas) -->
+          <div class="field-group">
+            <label for="selectHour" class="field-label">HORA</label>
+            <div class="flex items-center gap-2">
+              <select id="selectHour" aria-label="Hora" class="field-input cursor-pointer flex-1">
+                <option value="" selected>Hora</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
+                <option value="12">12</option>
               </select>
-
-              <input
-                id="input-ritual-custom"
-                type="text"
-                placeholder="Escribe el nombre del ritual o servicio"
-                class="hidden w-full mt-2.5 px-4 py-2.5 rounded-xl border border-[#d9cebc] bg-[#fcfaf7] text-[#1f2412] text-sm focus:outline-none focus:ring-2 focus:ring-[#b88a2e]/40 focus:border-[#b88a2e] transition"
-              />
-            </div>
-
-            <!-- Fecha (calendario) y Hora (reloj) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="input-date" class="block text-xs font-semibold uppercase tracking-wider text-[#4a5d23] mb-1.5">
-                  Fecha
-                </label>
-                <input
-                  id="input-date"
-                  type="date"
-                  value="2026-12-28"
-                  class="w-full px-4 py-2.5 rounded-xl border border-[#d9cebc] bg-[#fcfaf7] text-[#1f2412] text-sm focus:outline-none focus:ring-2 focus:ring-[#b88a2e]/40 focus:border-[#b88a2e] transition cursor-pointer"
-                />
-              </div>
-
-              <div>
-                <label for="input-time" class="block text-xs font-semibold uppercase tracking-wider text-[#4a5d23] mb-1.5">
-                  Hora
-                </label>
-                <input
-                  id="input-time"
-                  type="time"
-                  value="15:00"
-                  class="w-full px-4 py-2.5 rounded-xl border border-[#d9cebc] bg-[#fcfaf7] text-[#1f2412] text-sm focus:outline-none focus:ring-2 focus:ring-[#b88a2e]/40 focus:border-[#b88a2e] transition cursor-pointer"
-                />
-              </div>
-            </div>
-
-            <!-- Quién lo regala -->
-            <div>
-              <label for="input-sender" class="block text-xs font-semibold uppercase tracking-wider text-[#4a5d23] mb-1.5">
-                Quién lo regala
-              </label>
-              <input
-                id="input-sender"
-                type="text"
-                value="Ricardo e Isabela"
-                placeholder="Ej: Ricardo e Isabela"
-                class="w-full px-4 py-2.5 rounded-xl border border-[#d9cebc] bg-[#fcfaf7] text-[#1f2412] text-sm focus:outline-none focus:ring-2 focus:ring-[#b88a2e]/40 focus:border-[#b88a2e] transition"
-              />
+              <span class="font-bold text-[#4a5d23] select-none">:</span>
+              <select id="selectMinute" aria-label="Minutos" class="field-input cursor-pointer flex-1">
+                <option value="" selected>Min</option>
+              </select>
+              <select id="selectAmPm" aria-label="Periodo AM o PM" class="field-input cursor-pointer w-[100px] shrink-0">
+                <option value="" selected>AM/PM</option>
+                <option value="a. m.">a. m.</option>
+                <option value="p. m.">p. m.</option>
+              </select>
             </div>
           </div>
 
-          <!-- Imagen de fondo personalizada opcional -->
-          <div class="pt-3 border-t border-[#efe7da]">
-            <label for="input-bg" class="block text-xs font-semibold uppercase tracking-wider text-[#6e6a5e] mb-2">
-              Fondo personalizado (opcional)
-            </label>
+          <!-- 7. Quién lo regala -->
+          <div class="field-group">
+            <label for="inputFrom" class="field-label">QUIÉN LO REGALA</label>
+            <input
+              id="inputFrom"
+              type="text"
+              value=""
+              placeholder="Ej. Ricardo e Isabela"
+              class="field-input"
+            />
+          </div>
+
+          <!-- Textos complementarios editables (colapsables) -->
+          <details class="field-group pt-3 border-t border-[#efe7da] rounded-xl">
+            <summary class="field-label cursor-pointer select-none flex items-center justify-between list-none">
+              <span>TEXTOS COMPLEMENTARIOS (OPCIONAL)</span>
+              <span class="text-[11px] font-medium text-[#7c7669] normal-case tracking-normal">Editar</span>
+            </summary>
+            <div class="mt-3 space-y-3">
+              <div>
+                <label for="inputHeadline" class="block text-[11px] font-semibold text-[#52573f] mb-1">
+                  Título superior
+                </label>
+                <input
+                  id="inputHeadline"
+                  type="text"
+                  value="Celebramos tu vida"
+                  class="field-input"
+                />
+              </div>
+
+              <div>
+                <label for="inputIntro" class="block text-[11px] font-semibold text-[#52573f] mb-1">
+                  Párrafo introductorio
+                </label>
+                <textarea
+                  id="inputIntro"
+                  rows="3"
+                  class="field-input resize-y"
+                >Porque la vida merece celebrarse con momentos especiales, te invitamos a disfrutar de una experiencia llena de bienestar, relajación y consentimientos.</textarea>
+              </div>
+
+              <div>
+                <label for="inputSubtext" class="block text-[11px] font-semibold text-[#52573f] mb-1">
+                  Subtítulo del ritual
+                </label>
+                <textarea
+                  id="inputSubtext"
+                  rows="2"
+                  class="field-input resize-y"
+                >Un regalo para honrar tu belleza, renovar tu energía y disfrutar de un momento solo para ti.</textarea>
+              </div>
+
+              <div>
+                <label for="inputSignOff" class="block text-[11px] font-semibold text-[#52573f] mb-1">
+                  Texto de firma
+                </label>
+                <input
+                  id="inputSignOff"
+                  type="text"
+                  value="Con mucho cariño"
+                  class="field-input"
+                />
+              </div>
+            </div>
+          </details>
+
+          <!-- Fondo personalizado opcional -->
+          <div class="field-group pt-3 border-t border-[#efe7da]">
+            <label for="inputBg" class="field-label text-[#6e6a5e]">FONDO PERSONALIZADO (OPCIONAL)</label>
             <div class="flex flex-wrap items-center gap-2">
               <label
-                for="input-bg"
+                for="inputBg"
                 class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#d5c8b2] bg-[#f8f4ed] hover:bg-[#f1e9dc] text-xs font-medium text-[#2f3a15] transition"
               >
-                <svg class="w-4 h-4 text-[#4a5d23]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
                 Subir imagen de fondo
               </label>
-              <input id="input-bg" type="file" accept="image/*" class="hidden" />
-
+              <input id="inputBg" type="file" accept="image/*" class="hidden" />
               <button
-                id="btn-reset-bg"
+                id="btnRemoveBg"
                 type="button"
-                class="hidden px-3 py-2 rounded-xl text-xs font-medium text-[#9c4221] bg-[#fdf2ee] hover:bg-[#f9e1d8] transition"
+                class="hidden px-3 py-2 rounded-xl text-xs font-medium text-[#9c4221] bg-[#fdf2ee] hover:bg-[#f9e1d8] transition cursor-pointer"
               >
                 Quitar fondo
               </button>
             </div>
           </div>
 
-          <!-- Botón de descarga JPG -->
-          <div class="pt-4">
+          <!-- Botones de acción -->
+          <div class="pt-2 space-y-2.5">
             <button
-              id="btn-download"
+              id="btnDownload"
               type="button"
-              class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-[#4a5d23] via-[#3e4f1d] to-[#2f3a15] hover:from-[#576d2a] hover:to-[#384619] text-[#faf6ef] font-semibold text-sm shadow-lg shadow-[#2f3a15]/20 flex items-center justify-center gap-2.5 transition active:scale-[0.99] cursor-pointer"
+              class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-[#4a5d23] via-[#3d4d1c] to-[#2f3a15] hover:from-[#576c2a] hover:to-[#384619] text-[#faf6ef] font-semibold text-sm shadow-lg shadow-[#2f3a15]/20 flex items-center justify-center gap-2 transition active:scale-[0.99] cursor-pointer"
             >
-              <svg class="w-5 h-5 text-[#e5c678]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-              </svg>
-              <span id="download-label">Descargar Bono en JPG</span>
+              <span id="downloadText">Descargar Bono en JPG</span>
             </button>
 
             <button
-              id="btn-reset-fields"
+              id="btnClear"
               type="button"
-              class="w-full mt-2.5 py-2 px-4 rounded-xl text-xs font-medium text-[#6e6a5e] hover:text-[#2f3a15] hover:bg-[#f5efe4] transition"
+              class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold text-[#6e6a5e] hover:text-[#2f3a15] hover:bg-[#f5efe4] transition cursor-pointer"
             >
-              Restaurar datos de ejemplo
+              Limpiar campos del bono
             </button>
           </div>
         </form>
@@ -370,18 +625,132 @@
 
       <!-- COLUMNA DERECHA: Vista Previa del Bono -->
       <section class="lg:col-span-6 xl:col-span-7 flex flex-col items-center">
-        <div class="w-full flex flex-wrap items-center justify-between gap-2 max-w-[540px] mb-3 px-1">
-          <span id="active-combo-badge" class="text-xs font-semibold uppercase tracking-wider text-[#4a5d23]">
+        <div class="w-full max-w-[450px] flex items-center justify-between mb-3 px-1">
+          <span id="activeComboLabel" class="text-xs font-semibold uppercase tracking-wider text-[#4a5d23]">
             Clásico Zen · Zen Dorado
           </span>
-          <span class="text-xs text-[#857f72]">Vista previa en vivo</span>
+          <span class="text-xs text-[#7c7669]">Vista previa en vivo</span>
         </div>
 
-        <div id="scale-container" class="voucher-scale-wrapper">
-          <div id="voucher-card" class="rounded-md">
-            <img id="custom-bg-layer" alt="Fondo personalizado" />
-            <div id="custom-bg-overlay"></div>
-            <div id="voucher-layout-root"></div>
+        <div id="voucherStage" class="voucher-stage">
+          <div id="voucherCard" class="palette-zen-dorado">
+            <!-- Capa de imagen de fondo personalizada -->
+            <img id="customBgLayer" alt="Fondo personalizado" />
+            <div id="customBgVeil"></div>
+
+            <!-- Capa SVG decorativa según el diseño elegido -->
+            <div id="voucherDecoration" aria-hidden="true"></div>
+
+            <!-- Contenido único del bono -->
+            <div class="voucher-content">
+              <!-- 1. Logo superior -->
+              <div class="flex flex-col items-center">
+                <svg width="58" height="34" viewBox="0 0 72 44" fill="none" aria-hidden="true">
+                  <path d="M36 4 C28 16, 28 29, 36 39 C44 29, 44 16, 36 4 Z" stroke="var(--primary)" stroke-width="2.6" stroke-linejoin="round" />
+                  <path d="M36 39 C24 34, 15 24, 13 12 C23 14, 30 23, 36 39 Z" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round" />
+                  <path d="M36 39 C48 34, 57 24, 59 12 C49 14, 42 23, 36 39 Z" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round" />
+                  <path d="M36 39 C22 40, 10 35, 5 25 C15 23, 27 28, 36 39 Z" stroke="var(--primary)" stroke-width="2.2" stroke-linejoin="round" />
+                  <path d="M36 39 C50 40, 62 35, 67 25 C57 23, 45 28, 36 39 Z" stroke="var(--primary)" stroke-width="2.2" stroke-linejoin="round" />
+                </svg>
+                <div class="font-script text-[42px] leading-[0.88] mt-1" style="color: var(--text);">Sandra García</div>
+                <div class="text-[11px] font-medium tracking-[0.16em] mt-1" style="color: var(--muted);">estética &amp; bienestar</div>
+                <div class="w-40 h-[1.5px] mt-2" style="background: linear-gradient(90deg, transparent, var(--gold), transparent);"></div>
+              </div>
+
+              <!-- 2. Título y nombre de quien recibe -->
+              <div>
+                <div class="flex items-center justify-center gap-2">
+                  <span class="text-sm" style="color: var(--gold);" aria-hidden="true">✦</span>
+                  <div id="previewHeadline" class="font-script text-[44px] leading-[0.9]" style="color: var(--text);">Celebramos tu vida</div>
+                  <span class="text-sm" style="color: var(--gold);" aria-hidden="true">✦</span>
+                </div>
+                <div
+                  id="previewName"
+                  class="font-script text-[50px] leading-[0.96] mt-1 min-h-[48px] break-words px-2"
+                  style="color: var(--text);"
+                >&nbsp;</div>
+              </div>
+
+              <!-- 3. Párrafo introductorio editable -->
+              <p id="previewIntro" class="text-[12.5px] leading-[1.48] font-medium max-w-[360px] mx-auto px-1" style="color: var(--muted);">
+                Porque la vida merece celebrarse con momentos especiales, te invitamos a disfrutar de una experiencia llena de bienestar, relajación y consentimientos.
+              </p>
+
+              <!-- 4. Cápsula dinámica del ritual y líneas doradas -->
+              <div class="ritual-wrapper">
+                <div class="ritual-line-left"></div>
+                <div class="ritual-capsule">
+                  <span id="previewRitual" class="ritual-text">“          ”</span>
+                </div>
+                <div class="ritual-line-right"></div>
+              </div>
+
+              <!-- 5. Subtítulo del ritual editable -->
+              <p id="previewSubtext" class="italic font-medium text-[12.5px] leading-[1.45] max-w-[340px] mx-auto px-1" style="color: var(--muted);">
+                Un regalo para honrar tu belleza, renovar tu energía y disfrutar de un momento solo para ti.
+              </p>
+
+              <!-- 6. Fila de Fecha y Hora -->
+              <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-1">
+                <div class="flex items-center justify-center gap-2 text-left">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.8" class="shrink-0" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="17" rx="2.5" />
+                    <line x1="16" y1="2.5" x2="16" y2="6" />
+                    <line x1="8" y1="2.5" x2="8" y2="6" />
+                    <line x1="3" y1="9.5" x2="21" y2="9.5" />
+                  </svg>
+                  <div class="leading-tight min-w-[100px]">
+                    <div class="text-[10px]" style="color: var(--muted);">Fecha:</div>
+                    <div id="previewDate" class="text-[11px] font-bold mt-0.5 min-h-[15px]" style="color: var(--text);">&nbsp;</div>
+                  </div>
+                </div>
+                <div class="w-[1px] h-9" style="background: linear-gradient(to bottom, transparent, var(--gold), transparent);"></div>
+                <div class="flex items-center justify-center gap-2 text-left">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.8" class="shrink-0" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9.2" />
+                    <polyline points="12 6.8 12 12 15.8 14" />
+                  </svg>
+                  <div class="leading-tight min-w-[78px]">
+                    <div class="text-[10px]" style="color: var(--muted);">Hora:</div>
+                    <div id="previewTime" class="text-[12px] font-bold mt-0.5 min-h-[16px]" style="color: var(--text);">&nbsp;</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 7. Firma (primero) -->
+              <div class="text-left pl-1">
+                <div id="previewSignOff" class="font-script text-[24px] leading-[0.92]" style="color: var(--muted);">Con mucho cariño</div>
+                <div
+                  id="previewFrom"
+                  class="font-script text-[32px] leading-[0.96] min-h-[31px] break-words"
+                  style="color: var(--text);"
+                >&nbsp;</div>
+              </div>
+
+              <!-- 8. Bloque inferior de marca y contacto (al final) -->
+              <div class="flex flex-col items-center">
+                <div class="text-[11px]" style="color: var(--muted);">En</div>
+                <div class="font-script text-[36px] leading-[0.88]" style="color: var(--text);">Sandra García</div>
+                <div class="text-[10.5px] font-medium tracking-[0.15em] mt-0.5" style="color: var(--muted);">estética &amp; bienestar</div>
+                <div class="w-40 h-[1px] my-1.5" style="background: linear-gradient(90deg, transparent, var(--gold), transparent);"></div>
+                <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[9.8px] font-medium" style="color: var(--text);">
+                  <span class="inline-flex items-center gap-1">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2" aria-hidden="true">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    Cl. 21 #30 - 04, Yopal
+                  </span>
+                  <span style="color: var(--gold);" aria-hidden="true">•</span>
+                  <span class="inline-flex items-center gap-1">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2" aria-hidden="true">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                    +57 311 3048480
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -393,838 +762,458 @@
     id="toast"
     class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#2f3a15] text-[#faf6ef] text-xs font-medium shadow-xl opacity-0 pointer-events-none translate-y-2"
   >
-    Bono descargado correctamente
+    Listo
   </div>
 
   <script>
-    // 1. Catálogo de 6 Plantillas de Diseño (independientes de la paleta de color)
-    const DESIGNS = {
-      'clasico-zen': {
-        name: 'Clásico Zen',
-        subtitle: 'Bambú y vela',
-      },
-      'sombra-botanica': {
-        name: 'Sombra Botánica',
-        subtitle: 'Sombras suaves',
-      },
-      'lineas-rubor': {
-        name: 'Líneas & Rubor',
-        subtitle: 'Curvas doradas',
-      },
-      'hojas-acuarela': {
-        name: 'Hojas Acuarela',
-        subtitle: 'Manchas suaves',
-      },
-      'line-art-dorado': {
-        name: 'Line Art Dorado',
-        subtitle: 'Trazo continuo',
-      },
-      'moderno-organico': {
-        name: 'Moderno Orgánico',
-        subtitle: 'Puntos y siluetas',
-      },
-    };
-
-    // 2. Catálogo de 6 Paletas de Colores (se aplican a cualquiera de los 6 diseños vía variables CSS)
-    const PALETTES = {
-      'zen-dorado': {
-        name: 'Zen Dorado',
-        subtitle: 'Crema y oliva',
-        isDark: false,
-        bg: '#F5EFE4',
-        bgGradient:
-          'radial-gradient(circle at 20% 15%, rgba(255,255,255,0.75) 0%, rgba(245,239,228,0) 55%), ' +
-          'radial-gradient(circle at 85% 88%, rgba(226,210,184,0.65) 0%, rgba(245,239,228,0) 50%), ' +
-          'linear-gradient(180deg, #F8F3E6 0%, #F3EBDC 55%, #EFE5CE 100%)',
-        surface: 'rgba(255, 252, 245, 0.78)',
-        primary: '#4A5D23',
-        accent: '#6B8036',
-        gold: '#B88A2E',
-        goldLight: '#E5C678',
-        text: '#1F2412',
-        muted: '#474C34',
-        blob1: 'rgba(216, 198, 168, 0.45)',
-        blob2: 'rgba(138, 158, 96, 0.30)',
-        overlay: 'rgba(245, 239, 228, 0.56)',
-        swatches: ['#F5EFE4', '#4A5D23', '#B88A2E'],
-      },
-      'lavanda-calma': {
-        name: 'Lavanda & Calma',
-        subtitle: 'Violeta y rosado',
-        isDark: false,
-        bg: '#F6F2FA',
-        bgGradient:
-          'radial-gradient(circle at 20% 15%, rgba(255,255,255,0.85) 0%, rgba(246,242,250,0) 55%), ' +
-          'radial-gradient(circle at 85% 88%, rgba(215,200,232,0.55) 0%, rgba(246,242,250,0) 52%), ' +
-          'linear-gradient(180deg, #F8F5FC 0%, #EFE8F7 55%, #E7DDF2 100%)',
-        surface: 'rgba(255, 255, 255, 0.78)',
-        primary: '#6B5285',
-        accent: '#967BB2',
-        gold: '#B88E78',
-        goldLight: '#DFC0AE',
-        text: '#2A1F36',
-        muted: '#58446E',
-        blob1: 'rgba(205, 186, 224, 0.48)',
-        blob2: 'rgba(223, 192, 174, 0.36)',
-        overlay: 'rgba(246, 242, 250, 0.58)',
-        swatches: ['#F6F2FA', '#6B5285', '#B88E78'],
-      },
-      'eucalipto-fresco': {
-        name: 'Eucalipto Fresco',
-        subtitle: 'Salvia y champán',
-        isDark: false,
-        bg: '#F2F7F4',
-        bgGradient:
-          'radial-gradient(circle at 80% 12%, rgba(255,255,255,0.85) 0%, rgba(242,247,244,0) 52%), ' +
-          'linear-gradient(180deg, #F7FAF8 0%, #ECF3EF 60%, #E1ECE6 100%)',
-        surface: 'rgba(255, 255, 255, 0.80)',
-        primary: '#3B6E5C',
-        accent: '#639684',
-        gold: '#B6994C',
-        goldLight: '#DEC888',
-        text: '#192B24',
-        muted: '#3D5E52',
-        blob1: 'rgba(181, 209, 197, 0.48)',
-        blob2: 'rgba(218, 224, 186, 0.45)',
-        overlay: 'rgba(242, 247, 244, 0.58)',
-        swatches: ['#F2F7F4', '#3B6E5C', '#B6994C'],
-      },
-      'rosa-cuarzo': {
-        name: 'Rosa Cuarzo',
-        subtitle: 'Rubor y cobre',
-        isDark: false,
-        bg: '#FCF3F2',
-        bgGradient:
-          'radial-gradient(circle at 50% 18%, rgba(255,255,255,0.88) 0%, rgba(252,243,242,0) 60%), ' +
-          'linear-gradient(180deg, #FDF6F5 0%, #F8E8E6 58%, #F2DDD9 100%)',
-        surface: 'rgba(255, 255, 255, 0.80)',
-        primary: '#9C5C62',
-        accent: '#BE7D83',
-        gold: '#C48B71',
-        goldLight: '#E5BEA9',
-        text: '#361F22',
-        muted: '#694146',
-        blob1: 'rgba(235, 198, 196, 0.52)',
-        blob2: 'rgba(229, 190, 169, 0.36)',
-        overlay: 'rgba(252, 243, 242, 0.58)',
-        swatches: ['#FCF3F2', '#9C5C62', '#C48B71'],
-      },
-      'arena-terracota': {
-        name: 'Arena & Terracota',
-        subtitle: 'Arena y bronce',
-        isDark: false,
-        bg: '#FAF3EB',
-        bgGradient:
-          'radial-gradient(circle at 15% 15%, rgba(255,255,255,0.78) 0%, rgba(250,243,235,0) 55%), ' +
-          'linear-gradient(180deg, #FCF7F1 0%, #F5E8D8 60%, #EEDCC6 100%)',
-        surface: 'rgba(255, 252, 248, 0.80)',
-        primary: '#A35C3E',
-        accent: '#C47B5C',
-        gold: '#9C7134',
-        goldLight: '#D9B47A',
-        text: '#301F16',
-        muted: '#5E4030',
-        blob1: 'rgba(224, 184, 152, 0.48)',
-        blob2: 'rgba(217, 180, 122, 0.34)',
-        overlay: 'rgba(250, 243, 235, 0.58)',
-        swatches: ['#FAF3EB', '#A35C3E', '#9C7134'],
-      },
-      'noche-oro': {
-        name: 'Noche & Oro',
-        subtitle: 'Grafito y dorado',
-        isDark: true,
-        bg: '#12161F',
-        bgGradient:
-          'radial-gradient(circle at 50% 18%, rgba(46,59,82,0.68) 0%, rgba(18,22,31,0) 58%), ' +
-          'radial-gradient(circle at 82% 86%, rgba(212,175,55,0.16) 0%, rgba(18,22,31,0) 50%), ' +
-          'linear-gradient(180deg, #131822 0%, #181F2C 55%, #0E1219 100%)',
-        surface: 'rgba(25, 32, 46, 0.86)',
-        primary: '#D4AF37',
-        accent: '#E5C76B',
-        gold: '#D4AF37',
-        goldLight: '#F0D682',
-        text: '#F7F3E8',
-        muted: '#CFC7B2',
-        blob1: 'rgba(212, 175, 55, 0.16)',
-        blob2: 'rgba(92, 112, 148, 0.28)',
-        overlay: 'rgba(18, 22, 31, 0.66)',
-        swatches: ['#12161F', '#D4AF37', '#F7F3E8'],
-      },
-    };
-
-    let currentDesignKey = 'clasico-zen';
-    let currentPaletteKey = 'zen-dorado';
-
-    // Elementos del DOM
-    const designSelectorEl = document.getElementById('design-selector');
-    const paletteSelectorEl = document.getElementById('palette-selector');
-    const activeComboBadge = document.getElementById('active-combo-badge');
-
-    const inputRecipient = document.getElementById('input-recipient');
-    const inputRitualSelect = document.getElementById('input-ritual-select');
-    const inputRitualCustom = document.getElementById('input-ritual-custom');
-    const inputDate = document.getElementById('input-date');
-    const inputTime = document.getElementById('input-time');
-    const inputSender = document.getElementById('input-sender');
-    const inputBg = document.getElementById('input-bg');
-    const btnResetBg = document.getElementById('btn-reset-bg');
-    const btnResetFields = document.getElementById('btn-reset-fields');
-    const btnDownload = document.getElementById('btn-download');
-    const downloadLabel = document.getElementById('download-label');
-
-    const voucherLayoutRoot = document.getElementById('voucher-layout-root');
-    const customBgLayer = document.getElementById('custom-bg-layer');
-    const customBgOverlay = document.getElementById('custom-bg-overlay');
-    const voucherCard = document.getElementById('voucher-card');
-    const scaleContainer = document.getElementById('scale-container');
-    const toast = document.getElementById('toast');
-
-    const DEFAULTS = {
-      recipient: 'María Camila',
-      ritual: 'Ritual Cleopatra',
-      date: '2026-12-28',
-      time: '15:00',
-      sender: 'Ricardo e Isabela',
-    };
-
-    const MONTHS_ES = [
-      'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
-      'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre',
-    ];
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function formatDateToSpanish(dateStr) {
-      if (!dateStr) return 'Fecha por confirmar';
-      const parts = dateStr.split('-');
-      if (parts.length !== 3) return dateStr;
-      const year = parseInt(parts[0], 10);
-      const month = parseInt(parts[1], 10) - 1;
-      const day = parseInt(parts[2], 10);
-      if (isNaN(year) || isNaN(month) || isNaN(day) || !MONTHS_ES[month]) {
-        return 'Fecha por confirmar';
-      }
-      return `${day} de ${MONTHS_ES[month]} de ${year}`;
-    }
-
-    function formatTimeTo12h(timeStr) {
-      if (!timeStr) return 'Hora por confirmar';
-      const parts = timeStr.split(':');
-      if (parts.length < 2) return timeStr;
-      let hour = parseInt(parts[0], 10);
-      const minutes = parts[1].padStart(2, '0');
-      if (isNaN(hour)) return 'Hora por confirmar';
-      const period = hour >= 12 ? 'p. m.' : 'a. m.';
-      hour = hour % 12;
-      if (hour === 0) hour = 12;
-      return `${hour}:${minutes} ${period}`;
-    }
-
-    function formatRitualText(value) {
-      const clean = (value || '').trim().replace(/^[“"']|[”"']$/g, '').toUpperCase();
-      return clean ? `“${clean}”` : '“RITUAL”';
-    }
-
-    // Aplica las variables CSS de la paleta seleccionada al contenedor del bono
-    function applyPaletteVariables(p) {
-      voucherCard.style.setProperty('--bg', p.bg);
-      voucherCard.style.setProperty('--surface', p.surface);
-      voucherCard.style.setProperty('--primary', p.primary);
-      voucherCard.style.setProperty('--accent', p.accent);
-      voucherCard.style.setProperty('--gold', p.gold);
-      voucherCard.style.setProperty('--gold-light', p.goldLight);
-      voucherCard.style.setProperty('--text', p.text);
-      voucherCard.style.setProperty('--muted', p.muted);
-      voucherCard.style.setProperty('--blob-1', p.blob1);
-      voucherCard.style.setProperty('--blob-2', p.blob2);
-      voucherCard.style.setProperty('--overlay', p.overlay);
-      voucherCard.style.backgroundColor = p.bg;
-      voucherCard.style.backgroundImage = p.bgGradient;
-    }
-
-    // Capas decorativas SVG independientes para cada una de las 6 Plantillas de Diseño
-    // Todos los colores usan las variables CSS (--primary, --accent, --gold, --blob-1, --blob-2, etc.)
-    function renderDesignDecoration(designKey, p) {
-      const uid = `${designKey}-${currentPaletteKey}`;
-      const bowlColors = p.isDark
-        ? ['#3b465c', '#252d3d', '#181e29', '#4f5d78', p.gold]
-        : [p.goldLight, '#efe5d6', p.gold, p.surface, p.gold];
-
-      switch (designKey) {
-        case 'sombra-botanica':
-          // Inspirado en image_0a9f48.jpg: sombras suaves y delicadas ramitas botánicas (sup. derecha e inf. izquierda)
-          return `
-            <svg class="absolute inset-0 w-full h-full pointer-events-none z-[1]" viewBox="0 0 540 960" fill="none" aria-hidden="true">
-              <!-- Luz diagonal suave -->
-              <path d="M0 0 L320 0 L0 390 Z" fill="var(--blob-1)" opacity="0.5"/>
-              <path d="M540 960 L260 960 L540 600 Z" fill="var(--blob-1)" opacity="0.55"/>
-
-              <!-- Sombra de rama superior derecha -->
-              <g fill="var(--primary)" opacity="0.14">
-                <path d="M545 120 C495 145, 455 180, 425 225 C460 198, 502 165, 545 142 Z"/>
-                <path d="M505 162 C475 152, 438 158, 412 178 C446 175, 478 172, 505 162 Z"/>
-                <path d="M525 192 C495 205, 468 232, 456 268 C482 242, 505 216, 525 192 Z"/>
-                <path d="M472 200 C442 202, 412 222, 392 252 C424 236, 450 220, 472 200 Z"/>
-                <path d="M452 240 C425 260, 405 292, 398 326 C420 296, 438 268, 452 240 Z"/>
-              </g>
-
-              <!-- Ramitas botánicas ilustradas superior derecha -->
-              <g stroke="var(--primary)" stroke-linecap="round" opacity="0.72">
-                <path d="M542 18 Q488 55 432 108" stroke-width="1.6"/>
-                <path d="M498 48 Q476 34 454 32" stroke-width="1.1"/>
-                <path d="M474 68 Q458 92 444 126" stroke-width="1.1"/>
-                <path d="M522 36 Q518 70 510 112" stroke-width="1.2"/>
-              </g>
-              <g fill="var(--accent)" opacity="0.65">
-                <ellipse cx="456" cy="34" rx="5" ry="2.5" transform="rotate(-25 456 34)"/>
-                <ellipse cx="445" cy="118" rx="4.5" ry="2.5" transform="rotate(60 445 118)"/>
-                <ellipse cx="511" cy="108" rx="5" ry="2.8" transform="rotate(80 511 108)"/>
-                <circle cx="436" cy="104" r="2.8" fill="var(--gold)"/>
-                <circle cx="446" cy="96" r="2.2" fill="var(--gold)"/>
-                <circle cx="476" cy="40" r="2.4" fill="var(--gold)"/>
-              </g>
-
-              <!-- Sombra de hojas inferior izquierda -->
-              <g fill="var(--primary)" opacity="0.14">
-                <path d="M-8 840 C42 812, 92 775, 132 728 C94 756, 44 790, -8 814 Z"/>
-                <path d="M35 815 C75 802, 118 806, 152 828 C114 824, 72 822, 35 815 Z"/>
-                <path d="M52 790 C84 752, 114 712, 132 668 C100 704, 72 746, 52 790 Z"/>
-                <path d="M88 765 C128 742, 168 732, 206 738 C166 748, 126 756, 88 765 Z"/>
-                <path d="M18 860 C68 855, 118 868, 158 896 C112 885, 62 874, 18 860 Z"/>
-              </g>
-
-              <!-- Ramitas botánicas ilustradas inferior izquierda -->
-              <g stroke="var(--primary)" stroke-linecap="round" opacity="0.72">
-                <path d="M-4 956 Q42 885 96 815" stroke-width="1.6"/>
-                <path d="M28 906 Q56 896 88 902" stroke-width="1.1"/>
-                <path d="M52 870 Q42 838 40 806" stroke-width="1.1"/>
-                <path d="M74 842 Q96 828 118 818" stroke-width="1.1"/>
-              </g>
-              <g fill="var(--accent)" opacity="0.68">
-                <ellipse cx="86" cy="901" rx="5.5" ry="2.6" transform="rotate(8 86 901)"/>
-                <ellipse cx="40" cy="810" rx="5" ry="2.6" transform="rotate(-78 40 810)"/>
-                <ellipse cx="114" cy="820" rx="5.2" ry="2.5" transform="rotate(-22 114 820)"/>
-                <circle cx="98" cy="812" r="2.8" fill="var(--gold)"/>
-                <circle cx="62" cy="852" r="2.2" fill="var(--gold)"/>
-                <circle cx="80" cy="868" r="2.4" fill="var(--gold)"/>
-              </g>
-            </svg>
-          `;
-
-        case 'lineas-rubor':
-          // Inspirado en image_0af0c0.png: manchas orgánicas en sup. izquierda e inf. derecha + líneas onduladas doradas
-          return `
-            <svg class="absolute inset-0 w-full h-full pointer-events-none z-[1]" viewBox="0 0 540 960" fill="none" aria-hidden="true">
-              <!-- Mancha orgánica superior izquierda -->
-              <path d="M0 0 L282 0 C266 56, 206 72, 148 92 C86 112, 72 198, 52 252 C38 288, 18 312, 0 322 Z" fill="var(--blob-1)"/>
-              <!-- Línea ondulada dorada superior izquierda -->
-              <path d="M188 -4 C216 42, 198 84, 134 86 C58 88, 4 74, 8 136 C12 198, 108 214, 128 292 C146 364, 72 414, -6 382" stroke="var(--gold)" stroke-width="2.4" stroke-linecap="round"/>
-
-              <!-- Mancha orgánica inferior derecha -->
-              <path d="M540 960 L268 960 C292 912, 342 882, 392 848 C438 818, 422 728, 464 686 C490 660, 518 648, 540 644 Z" fill="var(--blob-1)"/>
-              <!-- Línea ondulada dorada inferior derecha -->
-              <path d="M546 588 C496 588, 456 618, 456 688 C456 762, 502 802, 488 866 C474 926, 428 844, 386 854 C338 866, 336 922, 318 966" stroke="var(--gold)" stroke-width="2.4" stroke-linecap="round"/>
-            </svg>
-          `;
-
-        case 'hojas-acuarela':
-          // Inspirado en image_0af0c3.jpg: manchas estilo acuarela translúcida + ramas con hojas delicadas (sup. izq. e inf. der.)
-          return `
-            <svg class="absolute inset-0 w-full h-full pointer-events-none z-[1]" viewBox="0 0 540 960" fill="none" aria-hidden="true">
-              <!-- Acuarela superior izquierda -->
-              <path d="M-10 -10 L238 -10 C222 46, 168 82, 118 118 C64 156, 36 228, -10 248 Z" fill="var(--blob-2)"/>
-              <path d="M-10 120 C52 108, 128 134, 158 192 C182 238, 116 296, 62 342 C24 374, 0 390, -10 395 Z" fill="var(--blob-1)" opacity="0.72"/>
-              <g stroke="var(--primary)" stroke-width="1.2" opacity="0.65">
-                <path d="M-8 352 Q74 268 106 172 Q126 112 162 48"/>
-                <path d="M106 172 Q138 164 176 168"/>
-                <path d="M114 132 Q168 108 214 68"/>
-              </g>
-              <g fill="var(--primary)" opacity="0.34">
-                <path d="M98 168 C78 136, 56 102, 46 68 C78 88, 98 122, 98 168 Z"/>
-                <path d="M112 128 C98 92, 94 52, 108 18 C134 48, 134 92, 112 128 Z"/>
-                <path d="M126 154 C156 122, 198 102, 240 100 C210 132, 170 152, 126 154 Z"/>
-                <path d="M122 172 C158 164, 198 176, 224 202 C186 206, 148 196, 122 172 Z"/>
-                <path d="M148 92 C178 58, 222 36, 266 32 C234 66, 192 88, 148 92 Z"/>
-              </g>
-
-              <!-- Acuarela inferior derecha -->
-              <path d="M550 970 L204 970 C196 908, 246 868, 294 842 C346 814, 342 740, 396 706 C452 670, 502 686, 550 676 Z" fill="var(--blob-1)" opacity="0.8"/>
-              <path d="M550 970 L348 970 C362 882, 346 778, 392 682 C426 610, 488 564, 550 546 Z" fill="var(--blob-2)"/>
-              <g stroke="var(--primary)" stroke-width="1.2" opacity="0.65">
-                <path d="M548 958 Q484 854 452 752 Q430 684 388 614"/>
-                <path d="M448 742 Q418 712 372 684"/>
-                <path d="M466 804 Q492 744 522 682"/>
-              </g>
-              <g fill="var(--primary)" opacity="0.34">
-                <path d="M448 740 C406 724, 372 698, 356 654 C394 666, 428 698, 448 740 Z"/>
-                <path d="M466 804 C446 756, 444 698, 464 646 C496 688, 496 752, 466 804 Z"/>
-                <path d="M454 786 C488 738, 520 686, 540 628 C514 680, 484 736, 454 786 Z"/>
-                <path d="M478 864 C506 818, 534 776, 550 732 C532 786, 508 828, 478 864 Z"/>
-              </g>
-            </svg>
-          `;
-
-        case 'line-art-dorado':
-          // Inspirado en image_0af0c6.jpg: manchas abstractas + líneas continuas y hojas line-art en sup. derecha e inf. izquierda
-          return `
-            <svg class="absolute inset-0 w-full h-full pointer-events-none z-[1]" viewBox="0 0 540 960" fill="none" aria-hidden="true">
-              <!-- Manchas abstractas suaves -->
-              <path d="M-6 -6 L194 -6 C168 72, 118 134, 88 214 C62 284, 48 366, -6 376 Z" fill="var(--blob-1)"/>
-              <path d="M546 966 L316 966 C302 886, 342 812, 378 738 C406 680, 434 622, 496 626 C524 628, 536 634, 546 636 Z" fill="var(--blob-1)"/>
-
-              <!-- Líneas finas continuas -->
-              <path d="M98 -4 C96 86, 134 152, 118 242 C102 332, 38 404, 18 504 C8 552, -4 532, -8 526" stroke="var(--gold)" stroke-width="1.6"/>
-              <path d="M238 -4 C202 38, 178 96, 128 134 C66 180, 26 202, -4 264" stroke="var(--gold)" stroke-width="1.4"/>
-              <path d="M544 556 C498 612, 438 648, 396 716 C354 784, 298 864, 246 966" stroke="var(--gold)" stroke-width="1.5"/>
-
-              <!-- Hojas line-art doradas superior derecha -->
-              <g stroke="var(--gold)" stroke-width="1.4" stroke-linejoin="round" fill="none">
-                <path d="M544 108 Q458 108 398 148"/>
-                <path d="M482 114 C494 74, 502 36, 526 8 C534 48, 514 86, 482 114 Z"/>
-                <path d="M448 122 C432 86, 404 56, 372 42 C386 78, 412 108, 448 122 Z"/>
-                <path d="M430 130 C392 128, 344 152, 304 188 C350 186, 396 168, 430 130 Z"/>
-                <path d="M466 118 C462 162, 428 200, 388 214 C404 176, 430 138, 466 118 Z"/>
-                <path d="M518 112 C518 164, 492 222, 448 256 C446 206, 474 152, 518 112 Z"/>
-              </g>
-
-              <!-- Hojas line-art doradas inferior izquierda -->
-              <g stroke="var(--gold)" stroke-width="1.4" stroke-linejoin="round" fill="none">
-                <path d="M126 912 Q122 802 90 662"/>
-                <path d="M124 854 C84 870, 44 894, 18 928 C58 922, 98 896, 124 854 Z"/>
-                <path d="M122 822 C74 806, 26 776, -4 740 C42 752, 88 780, 122 822 Z"/>
-                <path d="M124 812 C156 838, 198 864, 238 878 C202 842, 162 818, 124 812 Z"/>
-                <path d="M122 764 C148 726, 186 700, 224 696 C202 732, 166 756, 122 764 Z"/>
-                <path d="M110 732 C84 692, 62 652, 56 616 C86 648, 106 688, 110 732 Z"/>
-              </g>
-            </svg>
-          `;
-
-        case 'moderno-organico':
-          // Inspirado en image_0af0de.jpg: formas abstractas, puntos, líneas onduladas, siluetas de hojas y trazos laterales
-          return `
-            <svg class="absolute inset-0 w-full h-full pointer-events-none z-[1]" viewBox="0 0 540 960" fill="none" aria-hidden="true">
-              <!-- Formas orgánicas abstractas -->
-              <path d="M-6 -6 L158 -6 C118 64, 86 142, 52 212 C28 242, 12 246, -6 248 Z" fill="var(--blob-1)"/>
-              <ellipse cx="476" cy="18" rx="92" ry="42" fill="var(--blob-2)"/>
-              <ellipse cx="436" cy="148" rx="44" ry="52" fill="var(--blob-1)"/>
-              <ellipse cx="110" cy="816" rx="56" ry="74" fill="var(--blob-2)"/>
-              <path d="M546 966 L326 966 C348 892, 412 858, 466 802 C502 766, 524 748, 546 742 Z" fill="var(--blob-1)"/>
-
-              <!-- Líneas onduladas contrastadas -->
-              <path d="M208 -4 C198 54, 152 62, 106 68 C58 74, 28 112, 48 168 C68 224, 96 276, 38 296 C12 304, -2 296, -8 292" stroke="var(--text)" stroke-width="2.1" opacity="0.82"/>
-              <path d="M286 966 C284 892, 326 838, 382 858 C438 878, 484 786, 546 728" stroke="var(--text)" stroke-width="2.1" opacity="0.82"/>
-
-              <!-- Puntos decorativos -->
-              <g fill="var(--accent)" opacity="0.7">
-                <circle cx="514" cy="96" r="22"/>
-                <circle cx="62" cy="348" r="10"/>
-                <circle cx="6" cy="330" r="6"/>
-                <circle cx="504" cy="616" r="18"/>
-                <circle cx="526" cy="642" r="5"/>
-              </g>
-
-              <!-- Trazos curvos sutiles en los laterales -->
-              <g stroke="var(--text)" stroke-width="1.3" stroke-linecap="round" opacity="0.65">
-                <path d="M24 522 Q42 586 30 664" stroke-dasharray="60 12 24 10 40 8"/>
-                <path d="M36 520 Q52 584 42 666" stroke="var(--accent)" stroke-dasharray="28 10 48 14 22 8"/>
-                <path d="M510 264 Q492 332 508 408" stroke-dasharray="48 12 30 10 38 8"/>
-                <path d="M498 266 Q482 334 496 410" stroke="var(--accent)" stroke-dasharray="26 10 52 12 20 8"/>
-              </g>
-
-              <!-- Silueta de rama y hojas superior derecha -->
-              <g fill="var(--text)" opacity="0.88">
-                <path d="M460 -4 Q444 74 416 142" stroke="var(--text)" stroke-width="2.2" fill="none"/>
-                <path d="M446 28 C416 18, 384 26, 366 44 C394 48, 426 42, 446 28 Z"/>
-                <path d="M452 24 C478 8, 514 8, 540 24 C510 36, 476 34, 452 24 Z"/>
-                <path d="M438 66 C410 72, 382 94, 364 118 C394 112, 424 94, 438 66 Z"/>
-                <path d="M444 62 C464 88, 482 118, 496 148 C468 128, 448 98, 444 62 Z"/>
-                <path d="M426 106 C400 128, 376 164, 366 196 C394 176, 418 144, 426 106 Z"/>
-                <path d="M428 104 C442 132, 450 162, 456 188 C436 162, 424 134, 428 104 Z"/>
-              </g>
-
-              <!-- Silueta de rama y hojas inferior izquierda -->
-              <g fill="var(--text)" opacity="0.88">
-                <path d="M42 964 Q58 848 112 722" stroke="var(--text)" stroke-width="2.2" fill="none"/>
-                <path d="M62 886 C36 862, 16 832, 4 798 C30 818, 52 850, 62 886 Z"/>
-                <path d="M66 864 C96 860, 128 848, 152 830 C124 832, 92 842, 66 864 Z"/>
-                <path d="M78 818 C54 790, 38 758, 34 724 C56 752, 74 784, 78 818 Z"/>
-                <path d="M84 798 C108 776, 130 752, 146 724 C118 742, 96 768, 84 798 Z"/>
-                <path d="M98 762 C78 738, 62 710, 56 680 C78 704, 92 732, 98 762 Z"/>
-              </g>
-            </svg>
-          `;
-
-        case 'clasico-zen':
-        default:
-          // Clásico Zen (Original): hojas de bambú, ondas zen y vela encendida minimalista
-          return `
-            <svg class="absolute top-0 left-0 w-[210px] h-[360px] pointer-events-none z-[2]" viewBox="0 0 210 360" fill="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="leafA-${uid}" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="${p.accent}"/>
-                  <stop offset="65%" stop-color="${p.primary}"/>
-                  <stop offset="100%" stop-color="${p.text}"/>
-                </linearGradient>
-                <linearGradient id="leafB-${uid}" x1="0" y1="0" x2="1" y2="0.4">
-                  <stop offset="0%" stop-color="${p.accent}"/>
-                  <stop offset="100%" stop-color="${p.primary}"/>
-                </linearGradient>
-              </defs>
-              <path d="M-5 55 Q42 30 92 2" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M-8 145 Q28 118 68 85" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
-              <path d="M-6 28 C28 8, 72 -2, 108 4 C72 16, 32 28, -6 36 Z" fill="url(#leafA-${uid})" opacity="0.92"/>
-              <path d="M8 22 C44 10, 96 6, 142 18 C98 28, 48 32, 8 28 Z" fill="url(#leafB-${uid})" opacity="0.9"/>
-              <path d="M-6 46 C36 32, 88 30, 128 42 C88 52, 38 56, -6 56 Z" fill="url(#leafA-${uid})" opacity="0.88"/>
-              <path d="M-4 64 C32 58, 78 72, 108 98 C70 88, 30 78, -4 72 Z" fill="url(#leafB-${uid})" opacity="0.92"/>
-              <path d="M-6 78 C24 88, 56 118, 74 156 C44 132, 18 106, -6 88 Z" fill="url(#leafA-${uid})" opacity="0.85"/>
-              <path d="M-8 134 C28 122, 68 128, 98 146 C64 148, 26 146, -8 144 Z" fill="url(#leafA-${uid})" opacity="0.86"/>
-              <path d="M-8 152 C24 162, 54 190, 68 226 C38 202, 12 178, -8 162 Z" fill="url(#leafB-${uid})" opacity="0.82"/>
-            </svg>
-
-            <svg class="absolute bottom-0 right-0 w-[350px] h-[170px] pointer-events-none z-[2]" viewBox="0 0 350 170" fill="none" aria-hidden="true">
-              <g opacity="0.45">
-                <ellipse cx="280" cy="140" rx="50" ry="18" stroke="var(--gold)" stroke-width="2"/>
-                <ellipse cx="280" cy="140" rx="76" ry="28" stroke="var(--gold)" stroke-width="1.8"/>
-                <ellipse cx="280" cy="140" rx="104" ry="39" stroke="var(--accent)" stroke-width="1.6"/>
-                <ellipse cx="280" cy="140" rx="134" ry="50" stroke="var(--gold-light)" stroke-width="1.5"/>
-              </g>
-            </svg>
-
-            <svg class="absolute bottom-[36px] right-[38px] w-[110px] h-[114px] pointer-events-none z-[4]" viewBox="0 0 110 116" fill="none" aria-hidden="true">
-              <defs>
-                <radialGradient id="glow-${uid}" cx="50%" cy="35%" r="50%">
-                  <stop offset="0%" stop-color="#ffd573" stop-opacity="0.72"/>
-                  <stop offset="60%" stop-color="#f2b84b" stop-opacity="0.22"/>
-                  <stop offset="100%" stop-color="#f2b84b" stop-opacity="0"/>
-                </radialGradient>
-                <linearGradient id="bowl-${uid}" x1="15" y1="60" x2="95" y2="104" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="${bowlColors[0]}"/>
-                  <stop offset="55%" stop-color="${bowlColors[1]}"/>
-                  <stop offset="100%" stop-color="${bowlColors[2]}"/>
-                </linearGradient>
-              </defs>
-              <circle cx="55" cy="40" r="34" fill="url(#glow-${uid})"/>
-              <ellipse cx="56" cy="103" rx="34" ry="7" fill="var(--text)" opacity="0.2"/>
-              <path d="M18 62 C18 90, 32 103, 55 103 C78 103, 92 90, 92 62 Z" fill="url(#bowl-${uid})"/>
-              <ellipse cx="55" cy="62" rx="37" ry="11" fill="${bowlColors[3]}" stroke="${bowlColors[4]}" stroke-width="1.2"/>
-              <ellipse cx="55" cy="62.5" rx="33" ry="8.5" fill="#e6a84c"/>
-              <path d="M55 61 L55 52" stroke="#4a3118" stroke-width="2" stroke-linecap="round"/>
-              <g class="candle-flame">
-                <path d="M55 20 C61 32, 62 44, 55 52 C48 44, 49 32, 55 20 Z" fill="#ffd966"/>
-                <path d="M55 32 C58 38, 58 45, 55 49 C52 45, 52 38, 55 32 Z" fill="#fffdf7"/>
-              </g>
-            </svg>
-          `;
-      }
-    }
-
-    // Construye el bono completo combinando el diseño y la paleta seleccionados
-    function buildVoucherHTML(designKey, palette, data) {
-      const name = escapeHtml(data.recipient);
-      const ritual = escapeHtml(data.ritual);
-      const dateText = escapeHtml(data.dateText);
-      const timeText = escapeHtml(data.timeText);
-      const sender = escapeHtml(data.sender);
-
-      return `
-        ${renderDesignDecoration(designKey, palette)}
-
-        <!-- Contenido principal del bono (siempre usa variables CSS de la paleta) -->
-        <div class="relative z-[3] h-full flex flex-col justify-between px-10 pt-8 pb-7 text-center">
-          <!-- Encabezado de marca con flor de loto -->
-          <div class="flex flex-col items-center">
-            <svg width="68" height="40" viewBox="0 0 72 44" fill="none" aria-hidden="true">
-              <path d="M36 4 C28 16, 28 29, 36 39 C44 29, 44 16, 36 4 Z" stroke="var(--primary)" stroke-width="2.6" stroke-linejoin="round"/>
-              <path d="M36 39 C24 34, 15 24, 13 12 C23 14, 30 23, 36 39 Z" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/>
-              <path d="M36 39 C48 34, 57 24, 59 12 C49 14, 42 23, 36 39 Z" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/>
-              <path d="M36 39 C22 40, 10 35, 5 25 C15 23, 27 28, 36 39 Z" stroke="var(--primary)" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M36 39 C50 40, 62 35, 67 25 C57 23, 45 28, 36 39 Z" stroke="var(--primary)" stroke-width="2.2" stroke-linejoin="round"/>
-            </svg>
-            <div class="font-script-main text-[50px] leading-[0.88] mt-1" style="color:var(--text)">Sandra García</div>
-            <div class="font-clean text-[13px] font-medium tracking-[0.16em] mt-1" style="color:var(--muted)">estética &amp; bienestar</div>
-            <div class="w-44 h-[1.5px] mt-2" style="background:linear-gradient(90deg, transparent, var(--gold), transparent)"></div>
-          </div>
-
-          <!-- Título y nombre editable -->
-          <div>
-            <div class="font-script-main text-[56px] leading-[0.88]" style="color:var(--text)">Celebramos tu vida</div>
-            <div class="font-script-alt text-[64px] leading-[0.95] mt-1 px-4 break-words" style="color:var(--text)">${name}</div>
-          </div>
-
-          <!-- Texto introductorio -->
-          <p class="font-clean text-[14.5px] leading-[1.48] font-medium max-w-[410px] mx-auto px-2" style="color:var(--muted)">
-            Porque la vida merece celebrarse con momentos especiales, te invitamos a disfrutar de una experiencia llena de bienestar, relajación y consentimientos.
-          </p>
-
-          <!-- Cápsula dorada del ritual -->
-          <div class="flex items-center gap-2.5 px-1">
-            <div class="h-[1.2px] flex-1" style="background:linear-gradient(to right, transparent, var(--gold))"></div>
-            <div class="py-3 px-6 rounded-full border-2 max-w-[420px] flex-1" style="border-color:var(--gold); background:var(--surface)">
-              <span class="font-ritual font-bold text-[24px] tracking-[0.04em] leading-tight uppercase break-words" style="color:var(--text)">${ritual}</span>
-            </div>
-            <div class="h-[1.2px] flex-1" style="background:linear-gradient(to left, transparent, var(--gold))"></div>
-          </div>
-
-          <!-- Texto secundario -->
-          <p class="font-clean italic font-medium text-[15px] leading-[1.44] max-w-[390px] mx-auto px-2" style="color:var(--muted)">
-            Un regalo para honrar tu belleza, renovar tu energía y disfrutar de un momento solo para ti.
-          </p>
-
-          <!-- Fecha y hora -->
-          <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-1">
-            <div class="flex items-center justify-center gap-2.5 text-left">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.8" class="shrink-0">
-                <rect x="3" y="4" width="18" height="17" rx="2.5"/><line x1="16" y1="2.5" x2="16" y2="6"/><line x1="8" y1="2.5" x2="8" y2="6"/><line x1="3" y1="9.5" x2="21" y2="9.5"/>
-              </svg>
-              <div class="leading-tight">
-                <div class="font-clean text-[11.5px]" style="color:var(--muted)">Fecha:</div>
-                <div class="font-clean text-[13px] font-bold mt-0.5" style="color:var(--text)">${dateText}</div>
-              </div>
-            </div>
-            <div class="w-[1.5px] h-11" style="background:linear-gradient(to bottom, transparent, var(--gold), transparent)"></div>
-            <div class="flex items-center justify-center gap-2.5 text-left">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.8" class="shrink-0">
-                <circle cx="12" cy="12" r="9.2"/><polyline points="12 6.8 12 12 15.8 14"/>
-              </svg>
-              <div class="leading-tight">
-                <div class="font-clean text-[11.5px]" style="color:var(--muted)">Hora:</div>
-                <div class="font-clean text-[14.5px] font-bold mt-0.5" style="color:var(--text)">${timeText}</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Quién lo regala -->
-          <div class="text-left max-w-[330px] pl-1">
-            <div class="font-script-main text-[28px] leading-[0.9]" style="color:var(--muted)">Con mucho cariño</div>
-            <div class="font-script-main text-[40px] leading-[0.92] mt-0.5 break-words" style="color:var(--text)">${sender}</div>
-          </div>
-
-          <!-- Pie de marca -->
-          <div class="flex flex-col items-center pt-0.5">
-            <div class="font-clean text-[12px] mb-0.5" style="color:var(--muted)">En</div>
-            <div class="font-script-main text-[44px] leading-[0.86]" style="color:var(--text)">Sandra García</div>
-            <div class="font-clean text-[12px] font-medium tracking-[0.15em] mt-1" style="color:var(--muted)">estética &amp; bienestar</div>
-            <div class="w-48 h-[1.5px] mt-1.5 mb-2" style="background:linear-gradient(90deg, transparent, var(--gold), transparent)"></div>
-
-            <!-- Dirección y contacto -->
-            <div class="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1 font-clean text-[10.5px] font-medium tracking-[0.02em]" style="color:var(--text)">
-              <span class="inline-flex items-center gap-1">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                  <circle cx="12" cy="10" r="3"/>
-                </svg>
-                Cl. 21 #30 - 04, Yopal
-              </span>
-              <span style="color:var(--gold)" aria-hidden="true">•</span>
-              <span class="inline-flex items-center gap-1">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-                </svg>
-                +57 311 3048480
-              </span>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderDesignSelector() {
-      designSelectorEl.innerHTML = '';
-      Object.entries(DESIGNS).forEach(([key, design]) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `selector-pill flex flex-col items-start gap-0.5 p-2.5 rounded-xl border border-[#dfd6c7] bg-[#fcfaf7] text-left cursor-pointer ${
-          currentDesignKey === key ? 'active' : ''
-        }`;
-        btn.innerHTML = `
-          <span class="text-[11px] font-semibold text-[#2f3a15] leading-tight">${design.name}</span>
-          <span class="text-[9.5px] text-[#7c7567] leading-tight">${design.subtitle}</span>
-        `;
-        btn.addEventListener('click', () => {
-          currentDesignKey = key;
-          renderVoucher();
-        });
-        designSelectorEl.appendChild(btn);
-      });
-    }
-
-    function renderPaletteSelector() {
-      paletteSelectorEl.innerHTML = '';
-      Object.entries(PALETTES).forEach(([key, palette]) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `selector-pill flex flex-col items-start gap-1.5 p-2.5 rounded-xl border border-[#dfd6c7] bg-[#fcfaf7] text-left cursor-pointer ${
-          currentPaletteKey === key ? 'active' : ''
-        }`;
-        btn.innerHTML = `
-          <div class="flex items-center gap-1">
-            ${palette.swatches
-              .map((c) => `<span class="w-3.5 h-3.5 rounded-full border border-black/15" style="background:${c}"></span>`)
-              .join('')}
-          </div>
-          <span class="text-[11px] font-semibold text-[#2f3a15] leading-tight">${palette.name}</span>
-          <span class="text-[9.5px] text-[#7c7567] leading-tight">${palette.subtitle}</span>
-        `;
-        btn.addEventListener('click', () => {
-          currentPaletteKey = key;
-          renderVoucher();
-        });
-        paletteSelectorEl.appendChild(btn);
-      });
-    }
-
-    function renderVoucher() {
-      const design = DESIGNS[currentDesignKey] || DESIGNS['clasico-zen'];
-      const palette = PALETTES[currentPaletteKey] || PALETTES['zen-dorado'];
-
-      activeComboBadge.textContent = `${design.name} · ${palette.name}`;
-      applyPaletteVariables(palette);
-
-      const isCustom = inputRitualSelect.value === '__custom__';
-      inputRitualCustom.classList.toggle('hidden', !isCustom);
-      const ritualRaw = isCustom ? inputRitualCustom.value.trim() : inputRitualSelect.value;
-
-      const data = {
-        recipient: inputRecipient.value.trim() || 'Tu Nombre',
-        ritual: formatRitualText(ritualRaw),
-        dateText: formatDateToSpanish(inputDate.value),
-        timeText: formatTimeTo12h(inputTime.value),
-        sender: inputSender.value.trim() || 'Con cariño',
+    document.addEventListener('DOMContentLoaded', () => {
+      const DESIGN_NAMES = {
+        'clasico-zen': 'Clásico Zen',
+        'sombra-botanica': 'Sombra Botánica',
+        'lineas-rubor': 'Líneas & Rubor',
+        'hojas-acuarela': 'Hojas Acuarela',
+        'line-art-dorado': 'Line Art Dorado',
+        'moderno-organico': 'Moderno Orgánico',
       };
 
-      voucherLayoutRoot.innerHTML = buildVoucherHTML(currentDesignKey, palette, data);
-      renderDesignSelector();
-      renderPaletteSelector();
-    }
-
-    let toastTimer = null;
-    function showToast(message) {
-      toast.textContent = message;
-      toast.classList.remove('opacity-0', 'translate-y-2');
-      toast.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-2');
-        toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 2800);
-    }
-
-    function fitVoucherScale() {
-      const availableWidth = scaleContainer.clientWidth;
-      const scale = Math.min(1, availableWidth / 540);
-      voucherCard.style.transform = `scale(${scale})`;
-      scaleContainer.style.height = `${960 * scale}px`;
-    }
-
-    function createSafeFilename(name) {
-      const normalized = (name || 'invitado')
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-+|-+$/g, '');
-      return `bono-sandra-garcia-${normalized || 'regalo'}.jpg`;
-    }
-
-    [inputRecipient, inputRitualCustom, inputSender].forEach((el) => {
-      el.addEventListener('input', renderVoucher);
-    });
-    [inputRitualSelect, inputDate, inputTime].forEach((el) => {
-      el.addEventListener('change', renderVoucher);
-      el.addEventListener('input', renderVoucher);
-    });
-
-    inputBg.addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        customBgLayer.src = ev.target.result;
-        customBgLayer.classList.add('active');
-        customBgOverlay.classList.add('active');
-        btnResetBg.classList.remove('hidden');
-        showToast('Fondo personalizado aplicado');
+      const PALETTE_INFO = {
+        'zen-dorado': { name: 'Zen Dorado', bg: '#f6f0e6' },
+        'lavanda-calma': { name: 'Lavanda & Calma', bg: '#f5f1fa' },
+        'eucalipto-fresco': { name: 'Eucalipto Fresco', bg: '#f0f6f3' },
+        'rosa-cuarzo': { name: 'Rosa Cuarzo', bg: '#fcf2f1' },
+        'arena-terracota': { name: 'Arena & Terracota', bg: '#faf2e8' },
+        'noche-oro': { name: 'Noche & Oro', bg: '#121722' },
       };
-      reader.readAsDataURL(file);
-    });
 
-    btnResetBg.addEventListener('click', () => {
-      customBgLayer.src = '';
-      customBgLayer.classList.remove('active');
-      customBgOverlay.classList.remove('active');
-      inputBg.value = '';
-      btnResetBg.classList.add('hidden');
-      showToast('Fondo original restaurado');
-    });
+      const MONTHS_ES = [
+        'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+        'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre',
+      ];
 
-    btnResetFields.addEventListener('click', () => {
-      inputRecipient.value = DEFAULTS.recipient;
-      inputRitualSelect.value = DEFAULTS.ritual;
-      inputRitualCustom.value = '';
-      inputDate.value = DEFAULTS.date;
-      inputTime.value = DEFAULTS.time;
-      inputSender.value = DEFAULTS.sender;
-      currentDesignKey = 'clasico-zen';
-      currentPaletteKey = 'zen-dorado';
-      renderVoucher();
-      showToast('Datos restaurados');
-    });
+      const DEFAULT_TEXTS = {
+        headline: 'Celebramos tu vida',
+        intro: 'Porque la vida merece celebrarse con momentos especiales, te invitamos a disfrutar de una experiencia llena de bienestar, relajación y consentimientos.',
+        subtext: 'Un regalo para honrar tu belleza, renovar tu energía y disfrutar de un momento solo para ti.',
+        signOff: 'Con mucho cariño',
+      };
 
-    btnDownload.addEventListener('click', async () => {
-      const previousTransform = voucherCard.style.transform;
-      const previousBoxShadow = voucherCard.style.boxShadow;
+      // Referencias del DOM
+      const voucherStage = document.getElementById('voucherStage');
+      const voucherCard = document.getElementById('voucherCard');
+      const voucherDecoration = document.getElementById('voucherDecoration');
+      const activeComboLabel = document.getElementById('activeComboLabel');
 
-      try {
-        btnDownload.disabled = true;
-        downloadLabel.textContent = 'Generando JPG...';
+      const inputName = document.getElementById('inputName');
+      const selectRitual = document.getElementById('selectRitual');
+      const inputCustomRitual = document.getElementById('inputCustomRitual');
+      const inputDate = document.getElementById('inputDate');
+      const selectHour = document.getElementById('selectHour');
+      const selectMinute = document.getElementById('selectMinute');
+      const selectAmPm = document.getElementById('selectAmPm');
+      const inputFrom = document.getElementById('inputFrom');
 
-        if (document.fonts && document.fonts.ready) {
-          await document.fonts.ready;
+      const inputHeadline = document.getElementById('inputHeadline');
+      const inputIntro = document.getElementById('inputIntro');
+      const inputSubtext = document.getElementById('inputSubtext');
+      const inputSignOff = document.getElementById('inputSignOff');
+
+      const previewHeadline = document.getElementById('previewHeadline');
+      const previewName = document.getElementById('previewName');
+      const previewIntro = document.getElementById('previewIntro');
+      const previewRitual = document.getElementById('previewRitual');
+      const previewSubtext = document.getElementById('previewSubtext');
+      const previewDate = document.getElementById('previewDate');
+      const previewTime = document.getElementById('previewTime');
+      const previewSignOff = document.getElementById('previewSignOff');
+      const previewFrom = document.getElementById('previewFrom');
+
+      const inputBg = document.getElementById('inputBg');
+      const customBgLayer = document.getElementById('customBgLayer');
+      const customBgVeil = document.getElementById('customBgVeil');
+      const btnRemoveBg = document.getElementById('btnRemoveBg');
+
+      const btnDownload = document.getElementById('btnDownload');
+      const downloadText = document.getElementById('downloadText');
+      const btnClear = document.getElementById('btnClear');
+      const toast = document.getElementById('toast');
+
+      let currentDesign = 'clasico-zen';
+      let currentPalette = 'zen-dorado';
+      let toastTimer = null;
+
+      // Poblar minutos 00 a 59
+      if (selectMinute) {
+        for (let m = 0; m < 60; m++) {
+          const opt = document.createElement('option');
+          const label = String(m).padStart(2, '0');
+          opt.value = label;
+          opt.textContent = label;
+          selectMinute.appendChild(opt);
+        }
+      }
+
+      // SVG decorativos por plantilla
+      function getDecorationSvg(designKey) {
+        switch (designKey) {
+          case 'sombra-botanica':
+            return `
+              <svg width="450" height="760" viewBox="0 0 450 760" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 0L240 0L0 290Z" fill="var(--blob-1)" opacity="0.45"/>
+                <path d="M450 760L210 760L450 470Z" fill="var(--blob-1)" opacity="0.48"/>
+                <g stroke="var(--primary)" stroke-linecap="round" opacity="0.55">
+                  <path d="M448 16Q398 52 350 96" stroke-width="1.4"/>
+                  <path d="M402 48Q380 34 360 32" stroke-width="1"/>
+                  <path d="M2 744Q46 688 94 636" stroke-width="1.4"/>
+                  <path d="M48 688Q74 680 100 684" stroke-width="1"/>
+                </g>
+                <g fill="var(--accent)" opacity="0.45">
+                  <ellipse cx="362" cy="34" rx="5" ry="2.4" transform="rotate(-24 362 34)"/>
+                  <ellipse cx="352" cy="96" rx="5" ry="2.4" transform="rotate(28 352 96)"/>
+                  <ellipse cx="94" cy="636" rx="5" ry="2.4" transform="rotate(-35 94 636)"/>
+                  <ellipse cx="98" cy="684" rx="5" ry="2.4" transform="rotate(10 98 684)"/>
+                </g>
+              </svg>`;
+          case 'lineas-rubor':
+            return `
+              <svg width="450" height="760" viewBox="0 0 450 760" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 0H210C188 48 134 62 84 82C42 98 28 158 0 184V0Z" fill="var(--blob-1)"/>
+                <path d="M148 0C170 36 146 68 92 70C38 72 6 70 10 116C14 162 86 176 96 232" stroke="var(--gold)" stroke-width="2"/>
+                <path d="M450 760H240C264 712 316 694 360 664C398 638 412 582 450 558V760Z" fill="var(--blob-1)"/>
+                <path d="M450 522C402 522 380 556 382 606C384 656 416 692 374 720C342 742 308 746 286 760" stroke="var(--gold)" stroke-width="2"/>
+              </svg>`;
+          case 'hojas-acuarela':
+            return `
+              <svg width="450" height="760" viewBox="0 0 450 760" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 0H186C166 56 122 92 78 132C38 168 18 214 0 232V0Z" fill="var(--blob-2)"/>
+                <path d="M0 96C46 88 106 112 126 158C144 202 88 242 0 282V96Z" fill="var(--blob-1)" opacity="0.65"/>
+                <path d="M450 760H228C226 704 274 668 322 638C366 610 388 538 450 510V760Z" fill="var(--blob-2)"/>
+                <g fill="var(--primary)" opacity="0.28">
+                  <path d="M84 128C68 96 58 64 52 34C78 52 90 86 84 128Z"/>
+                  <path d="M98 122C126 98 158 84 188 86C162 110 130 124 98 122Z"/>
+                  <path d="M366 616C348 580 346 540 362 504C386 534 388 576 366 616Z"/>
+                  <path d="M358 624C324 608 292 588 272 558C304 568 336 592 358 624Z"/>
+                </g>
+              </svg>`;
+          case 'line-art-dorado':
+            return `
+              <svg width="450" height="760" viewBox="0 0 450 760" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 0H150C124 68 82 122 54 190C34 238 18 278 0 296V0Z" fill="var(--blob-1)"/>
+                <path d="M450 760H292C282 696 318 638 352 580C378 536 408 502 450 508V760Z" fill="var(--blob-1)"/>
+                <g stroke="var(--gold)" stroke-width="1.3" fill="none">
+                  <path d="M82 0C78 72 108 130 88 206C70 272 22 332 0 400"/>
+                  <path d="M450 456C404 504 354 548 318 614C284 676 254 718 228 760"/>
+                  <path d="M450 86Q386 86 336 118"/>
+                  <path d="M396 90C406 58 416 28 434 8C440 40 424 70 396 90Z"/>
+                  <path d="M368 98C354 68 334 46 310 36C320 66 340 88 368 98Z"/>
+                </g>
+              </svg>`;
+          case 'moderno-organico':
+            return `
+              <svg width="450" height="760" viewBox="0 0 450 760" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 0H136C106 56 76 116 42 174C22 198 10 202 0 204V0Z" fill="var(--blob-1)"/>
+                <ellipse cx="404" cy="24" rx="74" ry="34" fill="var(--blob-2)"/>
+                <ellipse cx="86" cy="662" rx="48" ry="60" fill="var(--blob-2)"/>
+                <path d="M450 760H282C302 702 356 672 400 626C426 598 440 582 450 578V760Z" fill="var(--blob-1)"/>
+                <path d="M174 0C166 44 128 52 90 56C48 60 22 92 40 138C56 178 72 216 24 236" stroke="var(--text)" stroke-width="1.8" opacity="0.65"/>
+                <path d="M244 760C244 700 280 658 328 674C374 690 412 618 450 574" stroke="var(--text)" stroke-width="1.8" opacity="0.65"/>
+                <g fill="var(--accent)" opacity="0.65">
+                  <circle cx="424" cy="84" r="16"/>
+                  <circle cx="48" cy="284" r="8"/>
+                  <circle cx="418" cy="496" r="14"/>
+                </g>
+              </svg>`;
+          case 'clasico-zen':
+          default:
+            return `
+              <svg width="450" height="760" viewBox="0 0 450 760" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g opacity="0.88">
+                  <path d="M-4 44Q34 24 76 2" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M-4 24C24 8 60 0 92 6C62 16 28 24 -4 30Z" fill="var(--accent)"/>
+                  <path d="M6 20C38 10 80 6 118 16C82 24 40 28 6 24Z" fill="var(--primary)"/>
+                  <path d="M-4 42C28 32 70 30 104 40C72 48 30 52 -4 50Z" fill="var(--accent)" opacity="0.85"/>
+                  <path d="M-4 58C26 54 64 66 88 86C56 78 24 70 -4 64Z" fill="var(--primary)" opacity="0.85"/>
+                </g>
+                <g opacity="0.4">
+                  <ellipse cx="386" cy="726" rx="46" ry="15" stroke="var(--gold)" stroke-width="1.6"/>
+                  <ellipse cx="386" cy="726" rx="70" ry="24" stroke="var(--accent)" stroke-width="1.4"/>
+                  <ellipse cx="386" cy="726" rx="94" ry="33" stroke="var(--gold)" stroke-width="1.2"/>
+                </g>
+                <g transform="translate(342 638)">
+                  <ellipse cx="44" cy="76" rx="28" ry="6" fill="var(--text)" opacity="0.16"/>
+                  <path d="M14 44C14 66 26 76 44 76C62 76 74 66 74 44Z" fill="var(--gold)" opacity="0.8"/>
+                  <ellipse cx="44" cy="44" rx="30" ry="9" fill="var(--surface)" stroke="var(--gold)" stroke-width="1.1"/>
+                  <ellipse cx="44" cy="44.5" rx="26" ry="6.5" fill="#e6a84c"/>
+                  <path d="M44 43V36" stroke="#4a3118" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M44 10C49 20 50 30 44 36C38 30 39 20 44 10Z" fill="#ffd966"/>
+                  <path d="M44 20C46.5 25 46.5 31 44 34C41.5 31 41.5 25 44 20Z" fill="#fffdf7"/>
+                </g>
+              </svg>`;
+        }
+      }
+
+      // Parseo manual YYYY-MM-DD para evitar desfases de zona horaria
+      function formatDateEs(dateStr) {
+        if (!dateStr) return '';
+        const parts = dateStr.split('-');
+        if (parts.length !== 3) return '';
+        let year = parseInt(parts[0], 10);
+        const month = parseInt(parts[1], 10) - 1;
+        const day = parseInt(parts[2], 10);
+        if (Number.isNaN(year) || Number.isNaN(month) || Number.isNaN(day) || !MONTHS_ES[month]) {
+          return '';
+        }
+        if (year < 100) year += 2000;
+        return `${day} de ${MONTHS_ES[month]} de ${year}`;
+      }
+
+      function formatTime12() {
+        const h = selectHour ? selectHour.value : '';
+        const m = selectMinute ? selectMinute.value : '';
+        const p = selectAmPm ? selectAmPm.value : '';
+        if (!h || m === '' || !p) return '';
+        return `${h}:${m} ${p}`;
+      }
+
+      function updatePreview() {
+        // Aplicar paleta
+        if (voucherCard) {
+          Object.keys(PALETTE_INFO).forEach((key) => {
+            voucherCard.classList.remove(`palette-${key}`);
+          });
+          voucherCard.classList.add(`palette-${currentPalette}`);
         }
 
-        voucherCard.style.transform = 'none';
-        voucherCard.style.boxShadow = 'none';
+        // Aplicar SVG decorativo del diseño
+        if (voucherDecoration) {
+          voucherDecoration.innerHTML = getDecorationSvg(currentDesign);
+        }
 
-        const canvas = await html2canvas(voucherCard, {
-          scale: 3,
-          useCORS: true,
-          backgroundColor: PALETTES[currentPaletteKey].bg,
-          width: 540,
-          height: 960,
-          logging: false,
+        // Etiqueta superior
+        if (activeComboLabel) {
+          activeComboLabel.textContent = `${DESIGN_NAMES[currentDesign]} · ${PALETTE_INFO[currentPalette].name}`;
+        }
+
+        // Textos complementarios editables
+        if (previewHeadline && inputHeadline) {
+          previewHeadline.textContent = inputHeadline.value.trim() || '\u00A0';
+        }
+        if (previewIntro && inputIntro) {
+          previewIntro.textContent = inputIntro.value.trim() || '\u00A0';
+        }
+        if (previewSubtext && inputSubtext) {
+          previewSubtext.textContent = inputSubtext.value.trim() || '\u00A0';
+        }
+        if (previewSignOff && inputSignOff) {
+          previewSignOff.textContent = inputSignOff.value.trim() || '\u00A0';
+        }
+
+        // Nombre de quien recibe
+        if (previewName && inputName) {
+          const nameVal = inputName.value.trim();
+          previewName.textContent = nameVal || '\u00A0';
+        }
+
+        // Ritual o servicio
+        if (selectRitual && inputCustomRitual && previewRitual) {
+          const isCustom = selectRitual.value === 'otro';
+          inputCustomRitual.classList.toggle('hidden', !isCustom);
+          const ritualRaw = (isCustom ? inputCustomRitual.value : selectRitual.value)
+            .trim()
+            .replace(/^[“"']|[”"']$/g, '')
+            .toUpperCase();
+          previewRitual.textContent = ritualRaw ? `“${ritualRaw}”` : '“          ”';
+        }
+
+        // Fecha y hora
+        if (previewDate && inputDate) {
+          const dateText = formatDateEs(inputDate.value);
+          previewDate.textContent = dateText || '\u00A0';
+        }
+
+        if (previewTime) {
+          const timeText = formatTime12();
+          previewTime.textContent = timeText || '\u00A0';
+        }
+
+        // Quién lo regala
+        if (previewFrom && inputFrom) {
+          const fromVal = inputFrom.value.trim();
+          previewFrom.textContent = fromVal || '\u00A0';
+        }
+      }
+
+      function fitScale() {
+        if (!voucherStage || !voucherCard) return;
+        const available = voucherStage.clientWidth || 450;
+        const scale = Math.min(1, available / 450);
+        voucherCard.style.transform = `scale(${scale})`;
+        voucherStage.style.height = `${760 * scale}px`;
+      }
+
+      function showToast(message) {
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2600);
+      }
+
+      function safeFilename(name) {
+        const slug = (name || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '');
+        return `bono-sandra-garcia-${slug || 'nuevo'}.jpg`;
+      }
+
+      // Eventos de selección de diseño
+      document.querySelectorAll('#designSelector [data-design]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentDesign = btn.getAttribute('data-design');
+          document.querySelectorAll('#designSelector .option-pill').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          updatePreview();
+        });
+      });
+
+      // Eventos de selección de paleta
+      document.querySelectorAll('#paletteSelector [data-palette]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentPalette = btn.getAttribute('data-palette');
+          document.querySelectorAll('#paletteSelector .option-pill').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          updatePreview();
+        });
+      });
+
+      // Enlace en tiempo real: todos los campos escuchan 'input' y 'change'
+      [
+        inputName,
+        selectRitual,
+        inputCustomRitual,
+        inputDate,
+        selectHour,
+        selectMinute,
+        selectAmPm,
+        inputFrom,
+        inputHeadline,
+        inputIntro,
+        inputSubtext,
+        inputSignOff,
+      ].forEach((el) => {
+        if (el) {
+          el.addEventListener('input', updatePreview);
+          el.addEventListener('change', updatePreview);
+        }
+      });
+
+      // Fondo personalizado opcional
+      if (inputBg && customBgLayer && customBgVeil && btnRemoveBg) {
+        inputBg.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            customBgLayer.src = ev.target.result;
+            customBgLayer.classList.add('is-visible');
+            customBgVeil.classList.add('is-visible');
+            btnRemoveBg.classList.remove('hidden');
+            showToast('Fondo personalizado aplicado');
+          };
+          reader.readAsDataURL(file);
         });
 
-        const jpgDataUrl = canvas.toDataURL('image/jpeg', 0.96);
-        const link = document.createElement('a');
-        link.href = jpgDataUrl;
-        link.download = createSafeFilename(inputRecipient.value);
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-
-        showToast('¡Bono descargado en JPG!');
-      } catch (err) {
-        console.error('Error al generar JPG:', err);
-        showToast('No se pudo generar la imagen. Intenta nuevamente.');
-      } finally {
-        voucherCard.style.transform = previousTransform;
-        voucherCard.style.boxShadow = previousBoxShadow;
-        fitVoucherScale();
-        btnDownload.disabled = false;
-        downloadLabel.textContent = 'Descargar Bono en JPG';
+        btnRemoveBg.addEventListener('click', () => {
+          customBgLayer.src = '';
+          customBgLayer.classList.remove('is-visible');
+          customBgVeil.classList.remove('is-visible');
+          inputBg.value = '';
+          btnRemoveBg.classList.add('hidden');
+          showToast('Fondo personalizado eliminado');
+        });
       }
-    });
 
-    window.addEventListener('resize', fitVoucherScale);
-    window.addEventListener('load', () => {
-      renderVoucher();
-      fitVoucherScale();
+      // Limpiar campos del bono
+      if (btnClear) {
+        btnClear.addEventListener('click', () => {
+          if (inputName) inputName.value = '';
+          if (selectRitual) selectRitual.value = 'otro';
+          if (inputCustomRitual) inputCustomRitual.value = '';
+          if (inputDate) inputDate.value = '';
+          if (selectHour) selectHour.value = '';
+          if (selectMinute) selectMinute.value = '';
+          if (selectAmPm) selectAmPm.value = '';
+          if (inputFrom) inputFrom.value = '';
+          if (inputHeadline) inputHeadline.value = DEFAULT_TEXTS.headline;
+          if (inputIntro) inputIntro.value = DEFAULT_TEXTS.intro;
+          if (inputSubtext) inputSubtext.value = DEFAULT_TEXTS.subtext;
+          if (inputSignOff) inputSignOff.value = DEFAULT_TEXTS.signOff;
+          updatePreview();
+          showToast('Campos limpiados');
+        });
+      }
+
+      // Descargar JPG en alta resolución
+      if (btnDownload && voucherCard) {
+        btnDownload.addEventListener('click', async () => {
+          const prevTransform = voucherCard.style.transform;
+          const prevShadow = voucherCard.style.boxShadow;
+          const prevRadius = voucherCard.style.borderRadius;
+
+          try {
+            btnDownload.disabled = true;
+            if (downloadText) downloadText.textContent = 'Generando JPG...';
+
+            if (document.fonts && document.fonts.ready) {
+              await document.fonts.ready;
+            }
+
+            voucherCard.style.transform = 'none';
+            voucherCard.style.boxShadow = 'none';
+            voucherCard.style.borderRadius = '0px';
+
+            const canvas = await html2canvas(voucherCard, {
+              scale: 3,
+              useCORS: true,
+              backgroundColor: PALETTE_INFO[currentPalette].bg,
+              width: 450,
+              height: 760,
+              logging: false,
+            });
+
+            const link = document.createElement('a');
+            link.href = canvas.toDataURL('image/jpeg', 0.96);
+            link.download = safeFilename(inputName ? inputName.value : '');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showToast('¡Bono descargado en JPG!');
+          } catch (error) {
+            console.error('Error al descargar el bono:', error);
+            showToast('No se pudo generar la imagen. Intenta de nuevo.');
+          } finally {
+            voucherCard.style.transform = prevTransform;
+            voucherCard.style.boxShadow = prevShadow;
+            voucherCard.style.borderRadius = prevRadius;
+            fitScale();
+            btnDownload.disabled = false;
+            if (downloadText) downloadText.textContent = 'Descargar Bono en JPG';
+          }
+        });
+      }
+
+      window.addEventListener('resize', fitScale);
+
+      // Render inicial inmediato
+      updatePreview();
+      fitScale();
     });
   </script>
 </body>
